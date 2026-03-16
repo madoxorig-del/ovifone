@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Finalizare Comandă - Ovifone</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="checkout.css">
+<script type="module" src="../script.js"></script>
+<script src="../navbar.js"></script>
+<script src="../footer.js"></script>
+
+<style>
+    @media (max-width: 768px) {
+        ovifone-nav::part(trade-toggle),
+        ovifone-nav::part(trade-bar),
+        ovifone-nav::part(trade-toggle-wrapper) {
+            display: none !important;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="checkout-ambient-bg">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+</div>
+
+<div class="site-wrapper">
+    <ovifone-nav base="../"></ovifone-nav>
+
+    <main class="checkout-main">
+        <div class="checkout-glass-container">
+            
+            <div class="checkout-form-area">
+                <div class="step-progress-wrapper">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="steps-nodes">
+                        <div class="step-node completed">
+                            <div class="node-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                            <span class="node-label">Coș</span>
+                        </div>
+                        <div class="step-node active">
+                            <div class="node-circle">2</div>
+                            <span class="node-label">Livrare</span>
+                        </div>
+                        <div class="step-node">
+                            <div class="node-circle">3</div>
+                            <span class="node-label">Plată</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-titles">
+                    <h1>Finalizare comandă</h1>
+                    <p>Securizat prin criptare SSL pe 256-biți</p>
+                </div>
+
+                <form id="checkout-form" novalidate>
+                    
+                    <div class="premium-form-section">
+                        <div class="section-glow"></div>
+                        <div class="section-header">
+                            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                            <h2>Date Contact</h2>
+                        </div>
+                        <div class="input-grid">
+                            <div class="input-wrapper full-width">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <input type="text" id="nume_complet" class="float-input" placeholder=" " required autocomplete="name">
+                                <label class="float-label">Nume și Prenume</label>
+                                <span class="error-msg">Numele este obligatoriu</span>
+                            </div>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <input type="tel" id="telefon" class="float-input" placeholder=" " required autocomplete="tel">
+                                <label class="float-label">Număr telefon</label>
+                                <span class="error-msg">Număr invalid</span>
+                            </div>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <input type="email" id="email" class="float-input" placeholder=" " required autocomplete="email">
+                                <label class="float-label">Adresă Email</label>
+                                <span class="error-msg">Email invalid</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="premium-form-section">
+                        <div class="section-glow"></div>
+                        <div class="section-header">
+                            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                            <h2>Metodă Livrare</h2>
+                        </div>
+                        
+                        <div class="method-group">
+                            <label class="method-card delivery-card active">
+                                <input type="radio" name="delivery_method" value="curier" checked>
+                                <div class="method-content">
+                                    <div class="radio-btn"></div>
+                                    <div class="method-details">
+                                        <span class="method-title">Livrare prin curier</span>
+                                        <span class="method-desc">Livrare rapidă la domiciliu (30 lei)</span>
+                                    </div>
+                                    <div class="method-visuals">
+                                        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+                                    </div>
+                                </div>
+                                <div class="active-border"></div>
+                            </label>
+
+                            <label class="method-card delivery-card">
+                                <input type="radio" name="delivery_method" value="magazin">
+                                <div class="method-content">
+                                    <div class="radio-btn"></div>
+                                    <div class="method-details">
+                                        <span class="method-title">Ridicare din magazin</span>
+                                        <span class="method-desc">Gratuit - Ridici personal comanda din locația noastră</span>
+                                    </div>
+                                    <div class="method-visuals">
+                                        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></div>
+                                    </div>
+                                </div>
+                                <div class="active-border"></div>
+                            </label>
+                        </div>
+
+                        <div id="address-fields-wrapper" class="address-wrapper">
+                            <div class="input-grid mt-4">
+                                <div class="input-wrapper full-width">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                    <select id="tara" class="float-input" required style="padding-top: 18px; appearance: none; cursor: pointer;">
+                                        <option value="România" selected>România</option>
+                                        <option value="Germania">Germania</option>
+                                        <option value="Italia">Italia</option>
+                                        <option value="Spania">Spania</option>
+                                        <option value="Franța">Franța</option>
+                                        <option value="Marea Britanie">Marea Britanie</option>
+                                        <option value="Ungaria">Ungaria</option>
+                                        <option value="Austria">Austria</option>
+                                    </select>
+                                    <label class="float-label" style="transform: translateY(-10px) scale(0.75); font-weight: 700; color: var(--accent);">Țară Livrare</label>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                                    <input type="text" id="judet" class="float-input" placeholder=" " required>
+                                    <label class="float-label">Județ / Regiune</label>
+                                    <span class="error-msg">Câmp obligatoriu</span>
+                                </div>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                                    <input type="text" id="localitate" class="float-input" placeholder=" " required>
+                                    <label class="float-label">Oraș / Localitate</label>
+                                    <span class="error-msg">Câmp obligatoriu</span>
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                    <input type="text" id="adresa" class="float-input" placeholder=" " required>
+                                    <label class="float-label">Stradă, număr, bloc, scara, cod poștal</label>
+                                    <span class="error-msg">Adresa este obligatorie</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="premium-form-section">
+                        <div class="section-glow"></div>
+                        <div class="section-header">
+                            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></div>
+                            <h2>Metodă Plată</h2>
+                        </div>
+                        <div class="method-group">
+                            <label class="method-card payment-card active">
+                                <input type="radio" name="payment_method" value="ramburs" checked>
+                                <div class="method-content">
+                                    <div class="radio-btn"></div>
+                                    <div class="method-details">
+                                        <span class="method-title">La livrare / Ridicare</span>
+                                        <span class="method-desc">Plătești cash sau cu cardul la primirea comenzii</span>
+                                    </div>
+                                    <div class="method-visuals">
+                                        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg></div>
+                                    </div>
+                                </div>
+                                <div class="active-border"></div>
+                            </label>
+
+                            <label class="method-card payment-card">
+                                <input type="radio" name="payment_method" value="card">
+                                <div class="method-content">
+                                    <div class="radio-btn"></div>
+                                    <div class="method-details">
+                                        <span class="method-title">Card Online</span>
+                                        <span class="method-desc">Plată securizată 100% cu cardul bancar</span>
+                                    </div>
+                                    <div class="method-visuals">
+                                        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></div>
+                                    </div>
+                                </div>
+                                <div class="active-border"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <aside class="checkout-sidebar">
+                <div class="summary-wrapper">
+                    <div class="summary-backdrop"></div>
+                    <div class="summary-content">
+                        <h2>Sumar comandă</h2>
+                        
+                        <div class="products-container" id="cart-products-list"></div>
+
+                        <div class="promo-code-box">
+                            <div class="promo-input-wrap" id="promo-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                <input type="text" id="promo-input" placeholder="Cod reducere" style="text-transform: uppercase;">
+                                <button type="button" id="apply-promo-btn">Aplică</button>
+                            </div>
+                            <div id="promo-message" style="font-size: 13px; margin-top: 8px; font-weight: 600; display: none; padding-left: 10px;"></div>
+                        </div>
+
+                        <div class="summary-calculations">
+                            <div class="calc-row">
+                                <span>Subtotal Produse</span>
+                                <span id="summ-subtotal">0 lei</span>
+                            </div>
+                            <div class="calc-row">
+                                <span>Taxă Livrare</span>
+                                <span id="summ-shipping">30 lei</span>
+                            </div>
+                            
+                            <div class="calc-row discount-row" id="discount-row" style="display: none; color: #10b981; font-weight: 700;">
+                                <span>Reducere Cod</span>
+                                <span id="summ-discount">-0 lei</span>
+                            </div>
+
+                            <div class="calc-row divider"></div>
+                            <div class="calc-row total-row">
+                                <span>Total</span>
+                                <span id="summ-total">0 lei</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" form="checkout-form" id="main-submit-btn" class="cta-button-ultra">
+                            <div class="btn-glow"></div>
+                            <span class="btn-text">Confirmă Comanda</span>
+                            <span class="btn-price" id="btn-total-price">0 lei</span>
+                            <div class="loader-ring"></div>
+                        </button>
+
+                        <div class="trust-indicators-mini">
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Date Criptate</span>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Suport 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <ovifone-footer base="../"></ovifone-footer>
+</div>
+
+<div class="success-modal" id="success-modal">
+    <div class="modal-content">
+        <div class="success-bg-glow"></div>
+        <div class="check-animation">
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        <h2>Comandă Confirmată!</h2>
+        <p>Îți mulțumim! Comanda ta a fost preluată și urmează să fie procesată. Vei fi redirecționat imediat.</p>
+        <div class="redirect-loader">Se încarcă magazinul...</div>
+    </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="cancel-modal" id="cancel-modal">
+    <div class="modal-content">
+        <div class="cancel-bg-glow"></div>
+        <div class="error-animation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        </div>
+        <h2>Plată Anulată</h2>
+        <p>Procesul de plată a fost întrerupt, iar comanda ta nu a fost finalizată. Te rugăm să reîncerci.</p>
+        <button id="btn-close-cancel" class="close-modal-btn">Am înțeles</button>
+    </div>
+</div>
+
+<script type="module" src="checkout.js"></script>
+</body>
+</html>

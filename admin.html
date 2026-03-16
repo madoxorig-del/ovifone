@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovifone — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+<style>
+/* ════════ TOKENS ════════ */
+:root {
+  --bg:#EDEAE4; --white:#FFF; --accent:#E35B00; --accent-soft:rgba(227,91,0,.10);
+  --txt:#2B2E27; --txt2:#8A8A8F; --txt3:#C8C8C8; --border:#E2E2E2; --border2:#F0F0F0;
+  --green:#16A34A; --green-soft:#DCFCE7; --red:#DC2626; --red-soft:#FEE2E2;
+  --yellow:#854D0E; --yellow-soft:#FEF08A; --blue:#3730A3; --blue-soft:#E0E7FF;
+  --radius:20px; --radius-sm:13px;
+  --shadow:0 2px 24px rgba(43,46,39,.07); --shadow-md:0 8px 36px rgba(43,46,39,.11); --shadow-lg:0 24px 64px rgba(43,46,39,.16);
+  --tr:.22s cubic-bezier(.4,0,.2,1);
+  /* Glass */
+  --glass-bg:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.6);
+  --glass-blur:blur(28px) saturate(200%);
+  --glass-shadow:0 4px 32px rgba(43,46,39,.10),0 1px 0 rgba(255,255,255,.8) inset;
+}
+[data-theme="dark"] {
+  --bg:#18181B; --white:#1C1C1F; --txt:#F2F2F5; --txt2:#707075; --txt3:#3A3A3F;
+  --border:#2A2A2D; --border2:#222225;
+  --shadow:0 2px 18px rgba(0,0,0,.35); --shadow-md:0 8px 32px rgba(0,0,0,.45); --shadow-lg:0 22px 60px rgba(0,0,0,.65);
+  --glass-bg:rgba(30,30,34,.78);
+  --glass-border:rgba(255,255,255,.08);
+  --glass-blur:blur(28px) saturate(180%);
+  --glass-shadow:0 4px 32px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.04) inset;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;transition:background var(--tr),color var(--tr);position:relative;overflow-x:hidden;}
+
+/* ── Decorative bg blobs ── */
+body::before,body::after{content:'';position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(80px);opacity:.35;transition:opacity var(--tr);}
+body::before{width:520px;height:520px;background:radial-gradient(circle,rgba(227,91,0,.22) 0%,transparent 70%);top:-140px;right:-100px;}
+body::after{width:420px;height:420px;background:radial-gradient(circle,rgba(43,46,39,.08) 0%,transparent 70%);bottom:-80px;left:-80px;}
+[data-theme="dark"] body::before{opacity:.18;}
+[data-theme="dark"] body::after{opacity:.1;}
+
+/* ════════ LOGIN ════════ */
+#login-screen{display:flex;justify-content:center;align-items:center;width:100%;min-height:100vh;animation:fadeIn .5s ease;position:relative;z-index:1;}
+.login-card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1.5px solid var(--glass-border);border-radius:30px;padding:54px 48px;width:100%;max-width:400px;box-shadow:var(--glass-shadow);text-align:center;animation:slideUp .5s cubic-bezier(.34,1.5,.64,1);}
+.login-logo{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px;color:var(--txt);}
+.login-logo span{color:var(--accent);}
+.login-sub{font-size:14px;color:var(--txt2);margin-bottom:34px;}
+.login-card .field{margin-bottom:11px;}
+.login-card input{width:100%;padding:14px 18px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;background:rgba(255,255,255,.6);color:var(--txt);outline:none;transition:border-color var(--tr),box-shadow var(--tr);}
+.login-card input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.btn-login-main{width:100%;padding:15px;background:var(--txt);color:#FFF;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:8px;transition:background var(--tr),transform .1s;}
+.btn-login-main:hover{background:var(--accent);}
+.btn-login-main:active{transform:scale(.98);}
+
+/* ════════ LAYOUT ════════ */
+#dashboard-screen{display:none;width:100%;min-height:100vh;position:relative;z-index:1;}
+/* SECURITATE: dashboard ascuns implicit, JS îl arată doar după autentificare */
+#dashboard-screen[style*="display: none"],
+#dashboard-screen:not([style*="display: flex"]) { display: none !important; }
+
+/* ════════ SIDEBAR ════════ */
+.sidebar{width:260px;flex-shrink:0;padding:28px 14px 20px;display:flex;flex-direction:column;gap:0;position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:visible;scrollbar-width:none;
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border-right:1px solid var(--glass-border);
+  box-shadow:1px 0 32px rgba(43,46,39,.06);
+  z-index:100;}
+.sidebar::-webkit-scrollbar{display:none;}
+
+.sidebar-brand{display:flex;align-items:center;gap:13px;padding:4px 10px 30px;}
+.brand-icon{width:44px;height:44px;background:var(--txt);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--tr),transform .35s cubic-bezier(.34,1.5,.64,1);box-shadow:0 4px 14px rgba(43,46,39,.25);}
+.sidebar-brand:hover .brand-icon{transform:rotate(90deg) scale(1.06);}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:-.5px;color:var(--txt);}
+.brand-name span{color:var(--accent);}
+
+/* Section labels */
+.nav-section{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;padding:18px 12px 6px;}
+
+/* ── Nav item wrapper for hover floating submenu ── */
+.nav-item{position:relative;}
+
+/* Nav btn - Image 2 style: big, spaced, bold on hover */
+.nav-btn{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:16px;border:none;background:transparent;color:var(--txt2);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;width:100%;text-align:left;transition:background var(--tr),color var(--tr),transform .1s;line-height:1;margin-bottom:2px;}
+.nav-btn:hover{background:rgba(0,0,0,.055);color:var(--txt);}
+[data-theme="dark"] .nav-btn:hover{background:rgba(255,255,255,.07);}
+.nav-btn:active{transform:scale(.97);}
+.nav-btn.active{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--txt);font-weight:700;box-shadow:0 2px 14px rgba(43,46,39,.10),0 1px 0 rgba(255,255,255,.95) inset;border:1px solid rgba(255,255,255,.75);}
+[data-theme="dark"] .nav-btn.active{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.13);box-shadow:0 2px 12px rgba(0,0,0,.28);}
+
+.nav-ic{width:22px;height:22px;flex-shrink:0;opacity:.38;transition:opacity var(--tr),color var(--tr);}
+.nav-btn:hover .nav-ic{opacity:.75;}
+.nav-btn.active .nav-ic{opacity:1;color:var(--accent);}
+
+/* Arrow on Produse trigger */
+.nav-arrow{margin-left:auto;width:15px;height:15px;opacity:.3;flex-shrink:0;transition:transform .28s cubic-bezier(.4,0,.2,1),opacity var(--tr);}
+.nav-item:hover .nav-arrow,.nav-item.submenu-open .nav-arrow{transform:rotate(180deg);opacity:.65;}
+
+/* ════════ SUBMENU — Image 2 exact match ════════ */
+
+/* Wrapper: slides down animated */
+.nav-float-menu {
+  position: static;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height .35s cubic-bezier(.4,0,.2,1), opacity .25s ease;
+  /* reset any leftover properties */
+  left: auto; top: auto; min-width: 0; width: 100%;
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: none; border-radius: 0; box-shadow: none; z-index: auto;
+  transform: none; transform-origin: unset;
+  padding: 0; margin: 0;
+}
+/* Open via hover (desktop) OR .open class (mobile toggle) */
+.nav-item:hover .nav-float-menu,
+.nav-item.submenu-open .nav-float-menu {
+  max-height: 300px;
+  opacity: 1;
+  pointer-events: all;
+}
+/* Mobile: submenu only via toggle class, never via hover */
+@media (max-width: 900px) {
+  .nav-item:hover .nav-float-menu { max-height: 0; opacity: 0; pointer-events: none; }
+  .nav-item.submenu-open .nav-float-menu { max-height: 300px; opacity: 1; pointer-events: all; }
+}
+
+/* Inner container — holds the vertical line */
+.float-inner {
+  position: relative;
+  padding: 4px 0 6px 0;
+  margin-left: 22px; /* align line under the icon center */
+}
+
+/* Vertical line */
+.float-inner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--border);
+  border-radius: 2px;
+}
+[data-theme="dark"] .float-inner::before { background: var(--txt3); }
+
+/* Each submenu row */
+.float-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin: 3px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+}
+
+/* L-curve connector from the line to the item */
+.float-item::before {
+  content: '';
+  position: absolute;
+  left: 0; /* starts at the vertical line */
+  top: 50%;
+  width: 16px;
+  height: 12px;
+  border-left: 1.5px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
+  border-bottom-left-radius: 6px;
+  transform: translateY(-100%);
+  background: transparent;
+  pointer-events: none;
+}
+[data-theme="dark"] .float-item::before {
+  border-color: var(--txt3);
+}
+
+/* The visible label card */
+.float-item-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-left: 18px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--txt2);
+  transition: background var(--tr), color var(--tr), box-shadow var(--tr);
+}
+.float-item:hover .float-item-inner {
+  background: rgba(0,0,0,.04);
+  color: var(--txt);
+}
+[data-theme="dark"] .float-item:hover .float-item-inner {
+  background: rgba(255,255,255,.06);
+}
+/* Active state — white card, like Image 2 */
+.float-item.active .float-item-inner {
+  background: rgba(255,255,255,.92);
+  color: var(--txt);
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(43,46,39,.10), 0 1px 0 rgba(255,255,255,.95) inset;
+}
+[data-theme="dark"] .float-item.active .float-item-inner {
+  background: rgba(255,255,255,.11);
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+.float-item:active .float-item-inner { transform: scale(.97); }
+
+.float-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Hide old submenu remnants */
+.nav-submenu, .submenu-line, .sub-btn, .float-guide, .float-menu-header { display: none !important; }
+
+.nav-spacer{flex:1;min-height:20px;}
+
+/* Theme toggle */
+.theme-row{display:flex;gap:6px;padding:6px 8px 8px;}
+.theme-btn{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0;border-radius:12px;border:1.5px solid var(--border);background:transparent;cursor:pointer;color:var(--txt2);transition:background var(--tr),border-color var(--tr),color var(--tr),transform .15s;}
+.theme-btn:hover{background:rgba(0,0,0,.06);}
+[data-theme="dark"] .theme-btn:hover{background:rgba(255,255,255,.08);}
+.theme-btn:active{transform:scale(.93);}
+.theme-btn.t-active{background:var(--txt);border-color:var(--txt);color:var(--bg);}
+.theme-btn svg{width:16px;height:16px;transition:transform .4s cubic-bezier(.34,1.5,.64,1);}
+.theme-btn.t-active svg{transform:rotate(20deg) scale(1.1);}
+
+.nav-btn.logout{color:var(--red);margin-top:2px;}
+.nav-btn.logout:hover{background:var(--red-soft);}
+[data-theme="dark"] .nav-btn.logout:hover{background:rgba(220,38,38,.14);}
+.nav-btn.logout .nav-ic{opacity:.6;color:var(--red);}
+
+/* ════════ MAIN ════════ */
+.main-content{flex:1;padding:36px 40px;overflow-y:auto;min-width:0;background:transparent;}
+.panel{display:none;}
+.panel.active{display:block;animation:panelIn .3s cubic-bezier(.4,0,.2,1);}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.page-header{margin-bottom:28px;}
+.page-title{font-size:34px;font-weight:900;letter-spacing:-1.5px;color:var(--txt);line-height:1;}
+.page-sub{font-size:14px;color:var(--txt2);margin-top:5px;font-weight:500;}
+
+/* ════════ STAT CARDS ════════ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+.stat-card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius);padding:26px 24px 22px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;gap:12px;cursor:default;transition:transform var(--tr),box-shadow var(--tr),background var(--tr);animation:cardIn .45s cubic-bezier(.34,1.2,.64,1) both;}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.stat-card:nth-child(1){animation-delay:.05s;}
+.stat-card:nth-child(2){animation-delay:.10s;}
+.stat-card:nth-child(3){animation-delay:.15s;}
+.stat-card:nth-child(4){animation-delay:.20s;}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.stat-card.dark{background:linear-gradient(135deg,rgba(43,46,39,.9) 0%,rgba(30,32,26,.95) 100%);border-color:rgba(255,255,255,.06);}
+.stat-card.dark .stat-lbl{color:rgba(255,255,255,.5);}
+.stat-card.dark .stat-val{color:#fff;}
+.stat-card.dark .stat-sub{color:rgba(255,255,255,.38);}
+.stat-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stat-lbl{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.6px;}
+.stat-val{font-size:42px;font-weight:900;letter-spacing:-2.5px;color:var(--txt);line-height:1;display:flex;align-items:baseline;gap:4px;}
+.stat-val small{font-size:16px;font-weight:600;letter-spacing:0;opacity:.5;}
+.stat-sub{font-size:12px;color:var(--txt2);font-weight:500;}
+
+/* ════════ DASH BOTTOM ════════ */
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.dash-card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--glass-shadow);overflow:hidden;animation:cardIn .45s cubic-bezier(.34,1.2,.64,1) both;transition:background var(--tr);}
+.dash-card:nth-child(1){animation-delay:.25s;}
+.dash-card:nth-child(2){animation-delay:.32s;}
+.dch{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 16px;border-bottom:1px solid var(--border2);}
+.dct{font-size:16px;font-weight:700;letter-spacing:-.3px;color:var(--txt);}
+.pill{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:20px;}
+.pill-o{background:var(--accent-soft);color:var(--accent);}
+.pill-g{background:var(--green-soft);color:var(--green);}
+
+.ord-row{display:flex;align-items:center;justify-content:space-between;padding:13px 24px;border-bottom:1px solid var(--border2);transition:background var(--tr);cursor:pointer;}
+.ord-row:last-child{border-bottom:none;}
+.ord-row:hover{background:var(--bg);}
+.ord-name{font-size:14px;font-weight:600;color:var(--txt);}
+.ord-meta{font-size:12px;color:var(--txt2);margin-top:2px;}
+.ord-r{display:flex;align-items:center;gap:11px;}
+.ord-price{font-size:14.5px;font-weight:700;color:var(--txt);}
+.spill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;}
+
+.bb-row{display:flex;align-items:center;justify-content:space-between;padding:13px 24px;border-bottom:1px solid var(--border2);transition:background var(--tr);}
+.bb-row:last-child{border-bottom:none;}
+.bb-row:hover{background:var(--bg);}
+.bb-dev{font-size:14px;font-weight:600;color:var(--txt);}
+.bb-cli{font-size:12px;color:var(--txt2);margin-top:2px;}
+.bb-price{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:-.3px;}
+.empty-dash{text-align:center;padding:40px;color:var(--txt2);font-size:14px;}
+
+/* ════════ TOOLBAR + TABLE ════════ */
+.toolbar{display:flex;gap:12px;margin-bottom:14px;align-items:center;}
+.toolbar input,.toolbar select{padding:11px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;background:var(--glass-bg);backdrop-filter:blur(12px);color:var(--txt);outline:none;transition:border-color var(--tr),box-shadow var(--tr),background var(--tr);}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.toolbar input{flex:1;}
+.table-wrap{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--glass-shadow);overflow:hidden;transition:background var(--tr);}
+.admin-table{width:100%;border-collapse:collapse;}
+.admin-table thead{background:var(--bg);border-bottom:1.5px solid var(--border);}
+.admin-table th{padding:13px 20px;text-align:left;font-size:10.5px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.6px;}
+.admin-table td{padding:15px 20px;border-bottom:1px solid var(--border2);font-size:14px;vertical-align:middle;transition:background var(--tr);}
+.admin-table tbody tr:last-child td{border-bottom:none;}
+.admin-table tbody tr:hover td{background:var(--bg);}
+.admin-table img{width:46px;height:46px;object-fit:contain;border-radius:10px;background:var(--bg);padding:4px;}
+.stoc-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px;display:inline-block;}
+.stoc-ok{background:var(--green-soft);color:var(--green);}
+.stoc-zero{background:var(--red-soft);color:var(--red);}
+.action-btn{padding:7px 13px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:12px;font-family:inherit;margin-right:4px;transition:filter .15s,transform .1s;}
+.action-btn:active{transform:scale(.95);}
+.btn-edit{background:var(--blue-soft);color:var(--blue);}
+.btn-edit:hover{filter:brightness(.93);}
+.btn-delete{background:var(--red-soft);color:var(--red);}
+.btn-delete:hover{filter:brightness(.93);}
+.status-select{font-weight:700;padding:6px 10px;border-radius:8px;font-size:12px;border:none;outline:none;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;}
+.status-verde{background:var(--green-soft)!important;color:var(--green)!important;}
+.status-rosu{background:var(--red-soft)!important;color:var(--red)!important;}
+.status-galben{background:var(--yellow-soft)!important;color:var(--yellow)!important;}
+.status-albastru{background:var(--blue-soft)!important;color:var(--blue)!important;}
+
+/* ════════ FORM ════════ */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+label{font-size:11px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;}
+input:not([type="color"]):not([type="file"]),textarea,select{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;background:rgba(255,255,255,.75);color:var(--txt);outline:none;transition:border-color var(--tr),box-shadow var(--tr),background var(--tr);box-sizing:border-box;}
+input:not([type="color"]):not([type="file"]):focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+input[type="file"]{padding:11px 14px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--bg);cursor:pointer;width:100%;color:var(--txt2);transition:border-color var(--tr);}
+input[type="file"]:hover{border-color:var(--accent);}
+.section-box{background:rgba(255,255,255,.5);border:1.5px solid var(--glass-border);border-radius:var(--radius-sm);padding:20px;margin-bottom:16px;transition:background var(--tr);}
+.section-box-title{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;}
+.primary-btn{width:100%;padding:14px;background:var(--txt);color:#FFF;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:6px;transition:background var(--tr),transform .1s;letter-spacing:-.2px;}
+.primary-btn:hover{background:var(--accent);}
+.primary-btn:active{transform:scale(.99);}
+.primary-btn.secondary{background:var(--txt2);margin-top:8px;}
+.primary-btn.secondary:hover{background:var(--txt);}
+input[type="color"]{-webkit-appearance:none;border:none;width:44px;height:44px;border-radius:8px;cursor:pointer;padding:0;overflow:hidden;flex-shrink:0;}
+input[type="color"]::-webkit-color-swatch-wrapper{padding:0;}
+input[type="color"]::-webkit-color-swatch{border:none;border-radius:8px;}
+
+/* ════════ INVOICE MODAL ════════ */
+.invoice-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);z-index:9999;display:none;justify-content:center;align-items:flex-start;overflow-y:auto;padding:40px 20px;}
+.invoice-modal-overlay.active{display:flex;animation:fadeIn .25s ease;}
+.invoice-paper{background:#fff;width:100%;max-width:900px;border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.2);padding:50px;position:relative;animation:slideUp .3s cubic-bezier(.34,1.2,.64,1);}
+.invoice-actions{display:flex;justify-content:flex-end;gap:12px;margin-bottom:28px;}
+.invoice-actions button{padding:10px 18px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;border:none;font-family:inherit;transition:.2s;display:flex;align-items:center;gap:6px;}
+.btn-print{background:#F3F4F6;color:#1F2937;border:1px solid #D1D5DB!important;}
+.btn-print:hover{background:#E5E7EB;}
+.btn-close-inv{background:#FEE2E2;color:#DC2626;}
+.btn-close-inv:hover{filter:brightness(.95);}
+.invoice-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #E5E5EA;padding-bottom:28px;margin-bottom:28px;}
+.invoice-logo{font-size:28px;font-weight:900;color:#141414;letter-spacing:-1px;}
+.invoice-logo span{color:#E35B00;}
+.invoice-title{text-align:right;}
+.invoice-title h2{margin:0;font-size:24px;color:#141414;font-weight:800;letter-spacing:-.5px;text-transform:uppercase;}
+.invoice-title p{margin:5px 0 0;color:#9A9A9A;font-size:13px;}
+.invoice-addresses{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:36px;}
+.address-box h3{font-size:11px;text-transform:uppercase;color:#9A9A9A;margin:0 0 10px;letter-spacing:.5px;font-weight:700;}
+.address-box p{margin:4px 0;font-size:14px;line-height:1.5;}
+.invoice-status-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid;}
+.invoice-products{width:100%;border-collapse:collapse;margin-bottom:28px;}
+.invoice-products th{background:#F9FAFB;padding:12px 16px;text-align:left;font-size:11px;text-transform:uppercase;color:#9A9A9A;border-bottom:2px solid #E5E5EA;font-weight:700;}
+.invoice-products td{padding:14px 16px;border-bottom:1px solid #E5E5EA;vertical-align:middle;}
+.invoice-products .prod-info{display:flex;align-items:center;gap:14px;}
+.invoice-products img{width:56px;height:56px;object-fit:contain;border-radius:8px;border:1px solid #E5E5EA;padding:4px;background:#fff;}
+.invoice-products .prod-name{font-weight:600;font-size:14px;}
+.invoice-products .prod-meta{font-size:12px;color:#9A9A9A;margin-top:3px;}
+.text-right{text-align:right!important;}
+.text-center{text-align:center!important;}
+.invoice-summary{display:flex;justify-content:flex-end;}
+.summary-box{width:340px;background:#F9FAFB;padding:24px;border-radius:12px;border:1px solid #E5E5EA;}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;color:#9A9A9A;}
+.summary-row.total{border-top:2px solid #E5E5EA;padding-top:14px;margin-top:4px;margin-bottom:0;font-size:20px;font-weight:800;color:#141414;}
+.summary-row.total span:last-child{color:#E35B00;}
+.invoice-footer{margin-top:44px;text-align:center;color:#9A9A9A;font-size:12px;border-top:1px solid #E5E5EA;padding-top:18px;}
+
+/* ════════ ANIMATIONS ════════ */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════ HERO BANNER ════════ */
+.dash-hero{background:linear-gradient(135deg,rgba(43,46,39,.96) 0%,rgba(35,37,30,.98) 55%,rgba(50,30,10,.95) 100%);
+  border-radius:var(--radius);padding:32px 36px;margin-bottom:18px;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 12px 48px rgba(43,46,39,.25);
+  animation:cardIn .45s cubic-bezier(.34,1.2,.64,1) both;}
+.dash-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(227,91,0,.28) 0%,transparent 65%);pointer-events:none;}
+.dash-hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(227,91,0,.12) 0%,transparent 65%);pointer-events:none;}
+.hero-greeting{font-size:13px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.3px;margin-bottom:6px;}
+.hero-title{font-size:26px;font-weight:900;letter-spacing:-1px;color:#fff;margin-bottom:4px;}
+.hero-sub{font-size:13.5px;color:rgba(255,255,255,.4);font-weight:500;}
+.hero-date{font-size:12px;color:rgba(255,255,255,.35);font-weight:500;margin-top:2px;}
+.hero-stats{display:flex;gap:24px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.09);}
+.hero-stat{display:flex;flex-direction:column;gap:2px;}
+.hero-stat-val{font-size:22px;font-weight:900;letter-spacing:-1px;color:#fff;}
+.hero-stat-val span{color:var(--accent);}
+.hero-stat-lbl{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;}
+.hero-sep{width:1px;background:rgba(255,255,255,.09);margin:0;}
+
+/* ════════ QUICK ACTIONS ════════ */
+.quick-actions{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;animation:cardIn .45s cubic-bezier(.34,1.2,.64,1) .12s both;}
+.qa-btn{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:50px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--txt);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--tr),transform .15s,box-shadow var(--tr);box-shadow:0 2px 10px rgba(43,46,39,.06);}
+.qa-btn:hover{background:rgba(255,255,255,.92);transform:translateY(-2px);box-shadow:0 6px 20px rgba(43,46,39,.12);}
+.qa-btn:active{transform:scale(.96);}
+.qa-btn svg{width:15px;height:15px;flex-shrink:0;color:var(--accent);}
+.qa-btn.qa-accent{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(227,91,0,.3);}
+.qa-btn.qa-accent:hover{background:#d05200;box-shadow:0 6px 22px rgba(227,91,0,.38);}
+.qa-btn.qa-accent svg{color:#fff;}
+
+/* Sidebar stagger */
+.sidebar-brand{animation:fadeIn .35s ease .02s both;}
+.nav-section{animation:fadeIn .35s ease .05s both;}
+.nav-btn:nth-child(1){animation:fadeIn .35s ease .08s both;}
+.nav-btn:nth-child(2){animation:fadeIn .35s ease .11s both;}
+.nav-btn:nth-child(3){animation:fadeIn .35s ease .14s both;}
+.nav-btn:nth-child(4){animation:fadeIn .35s ease .17s both;}
+.nav-btn:nth-child(5){animation:fadeIn .35s ease .20s both;}
+.theme-row{animation:fadeIn .35s ease .23s both;}
+
+/* Hover glow on stat cards */
+.stat-card::after{content:'';position:absolute;inset:0;border-radius:var(--radius);opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(227,91,0,.06),transparent 70%);}
+.stat-card{position:relative;}
+.stat-card:hover::after{opacity:1;}
+
+
+/* ── DASHBOARD LAYOUT (inspiration-match) ── */
+.dash-layout{display:grid;grid-template-columns:1fr 370px;gap:14px;align-items:start;}
+.dash-left,.dash-right{display:flex;flex-direction:column;}
+.ov-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 24px 22px;gap:0;}
+.ov-sep{width:1.5px;height:76px;background:var(--border2);margin:0 26px;}
+.ov-top{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.ov-lbl{font-size:13px;font-weight:600;color:var(--txt2);}
+.ov-num{font-size:50px;font-weight:900;letter-spacing:-3px;color:var(--txt);line-height:1;margin-bottom:5px;}
+.ov-unit{font-size:18px;font-weight:600;letter-spacing:0;opacity:.5;margin-left:2px;}
+.ov-hint{font-size:12px;color:var(--txt2);font-weight:500;}
+.ov-chips{display:flex;gap:8px;padding:16px 20px 20px;border-top:1px solid var(--border2);}
+.ov-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.6);border-radius:11px;padding:9px 12px;flex:1;transition:background var(--tr),transform var(--tr);backdrop-filter:blur(8px);}
+.ov-chip:hover{background:rgba(255,255,255,.8);transform:translateY(-1px);}
+.ov-chip-ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ov-chip-val{font-size:16px;font-weight:800;color:var(--txt);letter-spacing:-.5px;}
+.ov-chip-lbl{font-size:11px;color:var(--txt2);font-weight:600;}
+.prod-row{display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid var(--border2);transition:background var(--tr);cursor:pointer;}
+.prod-row:last-child{border-bottom:none;}
+.prod-row:hover{background:var(--bg);}
+.prod-img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:var(--bg);padding:3px;border:1px solid var(--border2);flex-shrink:0;}
+.prod-img-ph{width:44px;height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.prod-name{font-size:13px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prod-cat{font-size:11px;color:var(--txt2);margin-top:1px;font-weight:500;}
+.prod-right{text-align:right;flex-shrink:0;}
+.prod-price{font-size:13.5px;font-weight:700;color:var(--txt);}
+.prod-stock{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;display:inline-block;margin-top:3px;}
+.ps-ok{background:var(--green-soft);color:var(--green);}
+.ps-no{background:var(--red-soft);color:var(--red);}
+.all-btn{width:100%;padding:11px;border-radius:50px;border:1.5px solid var(--border);background:rgba(255,255,255,.5);backdrop-filter:blur(8px);color:var(--txt2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--tr),color var(--tr),transform .15s;}
+.all-btn:hover{background:rgba(255,255,255,.85);color:var(--txt);transform:scale(1.01);}
+
+@media print{
+  body *{visibility:hidden;}
+  #invoice-modal,#invoice-modal *,#bb-modal,#bb-modal *{visibility:visible;}
+  #invoice-modal,#bb-modal{position:absolute;left:0;top:0;right:0;background:none;padding:0;display:block;}
+  .invoice-paper{box-shadow:none;padding:0;max-width:100%;border-radius:0;}
+  .no-print{display:none!important;}
+  @page{margin:1cm;}
+}
+
+/* ── Dark mode glass overrides ── */
+[data-theme="dark"] .dash-card,
+[data-theme="dark"] .table-wrap{
+  background:rgba(28,28,31,.82);
+  border-color:rgba(255,255,255,.07);
+}
+[data-theme="dark"] .ov-chip{
+  background:rgba(255,255,255,.05);
+  border-color:rgba(255,255,255,.07);
+}
+[data-theme="dark"] .ov-chip:hover{background:rgba(255,255,255,.09);}
+[data-theme="dark"] .all-btn{background:rgba(255,255,255,.05);}
+[data-theme="dark"] .all-btn:hover{background:rgba(255,255,255,.1);}
+[data-theme="dark"] .qa-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.09);}
+[data-theme="dark"] .qa-btn:hover{background:rgba(255,255,255,.12);}
+
+/* Dark mode inputs — fix the white box problem */
+[data-theme="dark"] input:not([type="color"]):not([type="file"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.1);
+  color: var(--txt);
+}
+[data-theme="dark"] input:not([type="color"]):not([type="file"])::placeholder,
+[data-theme="dark"] textarea::placeholder { color: var(--txt2); }
+[data-theme="dark"] .toolbar input,
+[data-theme="dark"] .toolbar select {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.1);
+  color: var(--txt);
+}
+[data-theme="dark"] .section-box{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.07);}
+[data-theme="dark"] .dash-hero{background:linear-gradient(135deg,rgba(20,22,18,.97) 0%,rgba(28,28,22,.98) 55%,rgba(45,28,8,.96) 100%);}
+
+/* Dark mode — status badges need dark-friendly colors */
+[data-theme="dark"] .stoc-ok { background:rgba(22,163,74,.2); color:#4ade80; }
+[data-theme="dark"] .stoc-zero { background:rgba(220,38,38,.2); color:#f87171; }
+[data-theme="dark"] .status-verde { background:rgba(22,163,74,.2)!important; color:#4ade80!important; }
+[data-theme="dark"] .status-rosu { background:rgba(220,38,38,.2)!important; color:#f87171!important; }
+[data-theme="dark"] .status-galben { background:rgba(234,179,8,.2)!important; color:#facc15!important; }
+[data-theme="dark"] .status-albastru { background:rgba(99,102,241,.2)!important; color:#a5b4fc!important; }
+[data-theme="dark"] .pill-o { background:rgba(227,91,0,.2); color:#fb923c; }
+[data-theme="dark"] .pill-g { background:rgba(22,163,74,.2); color:#4ade80; }
+[data-theme="dark"] .spill { filter: brightness(1.1); }
+
+/* Dark mode table */
+[data-theme="dark"] .admin-table thead { background:rgba(255,255,255,.04); }
+[data-theme="dark"] .admin-table tbody tr:hover td { background:rgba(255,255,255,.04); }
+[data-theme="dark"] .admin-table img { background:rgba(255,255,255,.08); }
+[data-theme="dark"] .ord-row:hover, [data-theme="dark"] .bb-row:hover { background:rgba(255,255,255,.04); }
+
+/* Dark mode status-select inside table */
+[data-theme="dark"] .status-select { color: inherit; }
+
+/* Dark mode login card input fix */
+[data-theme="dark"] .login-card input { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.1); }
+
+/* Dark mode active float-item */
+[data-theme="dark"] .float-item.active .float-item-inner {
+  background: rgba(255,255,255,.11);
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+[data-theme="dark"] .float-inner::before { background: rgba(255,255,255,.12); }
+[data-theme="dark"] .float-item::before { border-color: rgba(255,255,255,.12); }
+
+/* ── Apple-style focus ring on buttons ── */
+.qa-btn:focus-visible,.all-btn:focus-visible,.primary-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ── Smooth scrollbar for main content ── */
+.main-content{scrollbar-width:thin;scrollbar-color:rgba(43,46,39,.18) transparent;}
+.main-content::-webkit-scrollbar{width:5px;}
+.main-content::-webkit-scrollbar-track{background:transparent;}
+.main-content::-webkit-scrollbar-thumb{background:rgba(43,46,39,.2);border-radius:10px;}
+[data-theme="dark"] .main-content::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);}
+
+/* ════════════════════════════════════════
+   HAMBURGER + MOBILE OVERLAY
+════════════════════════════════════════ */
+.mob-topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 998;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+.mob-brand { font-size: 18px; font-weight: 900; letter-spacing: -.4px; color: var(--txt); }
+.mob-brand span { color: var(--accent); }
+.mob-hamburger {
+  width: 38px; height: 38px;
+  border-radius: 11px; border: 1.5px solid var(--border);
+  background: transparent; cursor: pointer;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  transition: background var(--tr);
+}
+.mob-hamburger:hover { background: rgba(0,0,0,.06); }
+[data-theme="dark"] .mob-hamburger:hover { background: rgba(255,255,255,.08); }
+.mob-hamburger span {
+  display: block; width: 18px; height: 2px;
+  background: var(--txt); border-radius: 2px;
+  transition: transform .28s cubic-bezier(.4,0,.2,1), opacity .2s;
+}
+.mob-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.mob-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.mob-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Sidebar overlay backdrop — starts AFTER sidebar, never covers it */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  top: 0; left: 280px; right: 0; bottom: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.sidebar-backdrop.visible { opacity: 1; }
+
+/* ════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+════════════════════════════════════════ */
+
+/* ── Tablet: 900px ── */
+@media (max-width: 900px) {
+  /* Show mobile topbar */
+  .mob-topbar.visible { display: flex; }
+  .sidebar .sidebar-brand { display: none; }
+  .sidebar-backdrop { display: block; pointer-events: none; }
+  .sidebar-backdrop.visible { pointer-events: all; }
+
+/* Sidebar slides in from left */
+  .sidebar {
+    position: fixed !important;
+    left: 0; top: 0; bottom: 0;
+    z-index: 1000;
+    width: 280px !important;
+    transform: translateX(-100%);
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--white) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 8px 0 32px rgba(0,0,0,.2) !important;
+    border-right: 1px solid var(--border) !important;
+    /* NO isolation, NO pointer-events tricks */
+  }
+  [data-theme="dark"] .sidebar {
+    background: #1C1C1F !important;
+  }
+  .sidebar.open { transform: translateX(0) !important; }
+
+  /* Main content full width, account for topbar — JS controls display */
+  #dashboard-screen.visible { display: flex; }
+  .main-content {
+    width: 100%;
+    padding: 76px 18px 32px;
+  }
+
+  /* Stats: 2 columns */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Dash layout: single column */
+  .dash-layout { grid-template-columns: 1fr; }
+  .dash-right { margin-top: 0; }
+
+  /* Hero */
+  .dash-hero { padding: 24px 22px; }
+  .hero-title { font-size: 22px; }
+  .hero-stats { gap: 16px; flex-wrap: wrap; }
+
+  /* Quick actions: scroll horizontal */
+  .quick-actions { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .quick-actions::-webkit-scrollbar { display: none; }
+  .qa-btn { white-space: nowrap; flex-shrink: 0; }
+
+  /* Page title smaller */
+  .page-title { font-size: 26px; }
+
+  /* Form grid: single column */
+  .form-grid { grid-template-columns: 1fr; }
+
+  /* Table: horizontal scroll only between 700-900px */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .admin-table { min-width: 600px; }
+  .admin-table th, .admin-table td { padding: 12px 14px; }
+
+  /* Overview grid: single col */
+  .ov-grid { grid-template-columns: 1fr; }
+  .ov-sep { width: 100%; height: 1.5px; margin: 10px 0; }
+
+  /* Toolbar: wrap */
+  .toolbar { flex-wrap: wrap; }
+  .toolbar select { width: 100% !important; }
+}
+
+/* ── Mobile: 600px ── */
+@media (max-width: 600px) {
+  .main-content { padding: 68px 12px 28px; }
+
+  /* Stats: single column */
+  .stats-grid { grid-template-columns: 1fr; }
+
+  /* Hero compact */
+  .dash-hero { padding: 20px 18px; border-radius: 16px; }
+  .hero-title { font-size: 20px; letter-spacing: -.5px; }
+  .hero-stat-val { font-size: 18px; }
+  .hero-stats { gap: 12px; }
+  .hero-sep { display: none; }
+
+  /* Smaller page titles */
+  .page-title { font-size: 22px; letter-spacing: -1px; }
+
+  /* Dash cards full-width, less padding */
+  .dch { padding: 16px 18px 12px; }
+  .ord-row, .bb-row { padding: 12px 16px; }
+  .prod-row { padding: 10px 16px; }
+
+  /* Table: cards on very small screens */
+  .admin-table { min-width: 520px; font-size: 13px; }
+  .admin-table th { font-size: 9.5px; padding: 10px 12px; }
+  .admin-table td { padding: 11px 12px; }
+  .admin-table img { width: 38px; height: 38px; }
+  .action-btn { padding: 6px 10px; font-size: 11px; }
+
+  /* Form */
+  .form-grid { gap: 12px; }
+  .primary-btn { padding: 13px; font-size: 14px; }
+
+  /* Invoice modal */
+  .invoice-paper { padding: 24px 18px; }
+  .invoice-addresses { grid-template-columns: 1fr; gap: 18px; }
+  .summary-box { width: 100%; }
+
+  /* Quick actions pill text smaller */
+  .qa-btn { font-size: 12px; padding: 9px 14px; }
+
+  /* Chips horizontal scroll */
+  .ov-chips { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 12px 16px 14px; }
+  .ov-chips::-webkit-scrollbar { display: none; }
+  .ov-chip { flex-shrink: 0; min-width: 90px; }
+
+  /* Overview numbers smaller */
+  .ov-num { font-size: 38px; }
+
+  /* Float submenu inside sidebar still full width */
+  .float-item-inner { padding: 10px 10px 10px 0; }
+}
+
+/* ════════════════════════════════════════
+/* ════════════════════════════════════════
+   DESKTOP TABLE — restaurare explicită peste 700px
+════════════════════════════════════════ */
+@media (min-width: 701px) {
+  .table-wrap { overflow: hidden !important; background: var(--glass-bg) !important; border: 1px solid var(--glass-border) !important; box-shadow: var(--glass-shadow) !important; border-radius: var(--radius) !important; }
+  .admin-table { display: table !important; width: 100% !important; min-width: 0 !important; border-collapse: collapse; }
+  .admin-table thead { display: table-header-group !important; visibility: visible !important; height: auto !important; }
+  .admin-table tbody { display: table-row-group !important; }
+  .admin-table tr { display: table-row !important; background: transparent !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; flex-wrap: unset !important; }
+  .admin-table td, .admin-table th { display: table-cell !important; padding: 13px 20px !important; border: none !important; max-width: none !important; box-sizing: border-box !important; }
+  .admin-table tbody tr:last-child td { border-bottom: none !important; }
+  .admin-table tbody tr td { border-bottom: 1px solid var(--border2) !important; }
+  .admin-table tbody tr:hover td { background: var(--bg) !important; }
+}
+
+@media (max-width: 700px) {
+
+  /* Opreste scroll orizontal definitiv */
+  body, .main-content, #dashboard-screen { overflow-x: hidden !important; max-width: 100vw; }
+
+  /* Table wrapper resetat */
+  .table-wrap { overflow: visible !important; background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  .admin-table { min-width: 0 !important; width: 100% !important; display: block !important; }
+  .admin-table thead { display: none !important; visibility: hidden !important; height: 0 !important; }
+  .admin-table, .admin-table tbody { display: block !important; width: 100% !important; }
+
+  /* Card de baza */
+  .admin-table tr {
+    display: block !important;
+    width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: var(--white); border-radius: 16px; margin-bottom: 10px;
+    padding: 14px 14px 0; border: 1px solid var(--border2); box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .admin-table tr { background: rgba(30,30,34,.95); border-color: rgba(255,255,255,.08); }
+  .admin-table td { display: block !important; border: none !important; padding: 0 !important; box-sizing: border-box !important; max-width: 100% !important; line-height: 1.5; }
+
+  /* ══ PRODUSE ══ */
+  #admin-product-list tr { display: grid !important; grid-template-columns: 60px 1fr !important; grid-template-rows: auto auto auto !important; column-gap: 12px; }
+  #admin-product-list tr td:nth-child(1) { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: center; }
+  #admin-product-list tr td:nth-child(1) img { width: 56px; height: 56px; border-radius: 12px; object-fit: contain; display: block; background: var(--bg); }
+  #admin-product-list tr td:nth-child(2) { grid-column: 2; grid-row: 1; min-width: 0; font-size: 14px; padding-top: 2px !important; }
+  #admin-product-list tr td:nth-child(2) strong { display: block; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #admin-product-list tr td:nth-child(3) { display: none !important; }
+  #admin-product-list tr td:nth-child(4) { grid-column: 2; grid-row: 2; font-weight: 800; font-size: 15px; }
+  #admin-product-list tr td:nth-child(5) { grid-column: 2; grid-row: 2; display: flex; justify-content: flex-end; align-items: center; }
+  /* Preț și stoc pe același rând */
+  #admin-product-list tr { grid-template-rows: auto auto auto !important; }
+  #admin-product-list tr td:nth-child(4) { display: inline !important; margin-right: 8px; }
+  #admin-product-list tr td:nth-child(5) { display: inline-flex !important; vertical-align: middle; }
+  #admin-product-list tr td:nth-child(6) { grid-column: 1 / -1 !important; grid-row: 3 !important; display: flex !important; gap: 8px; padding: 12px 0 14px !important; margin-top: 10px !important; border-top: 1px solid var(--border2); }
+  #admin-product-list tr td:nth-child(6) .action-btn { flex: 1; text-align: center; padding: 10px 0; font-size: 13px; border-radius: 10px; margin: 0; }
+
+  /* ══ COMENZI ══ */
+  #admin-orders-list tr td:nth-child(1) { font-size: 12px; color: var(--txt2); margin-bottom: 4px !important; }
+  #admin-orders-list tr td:nth-child(2) { font-size: 14px; font-weight: 600; margin-bottom: 4px !important; }
+  #admin-orders-list tr td:nth-child(3) { font-size: 14px; margin-bottom: 8px !important; }
+  #admin-orders-list tr td:nth-child(4) { width: 100% !important; margin-bottom: 6px !important; }
+  #admin-orders-list tr td:nth-child(4) .status-select { width: 100% !important; max-width: 100% !important; font-size: 13px; padding: 9px 12px; border-radius: 10px; box-sizing: border-box !important; display: block; }
+  #admin-orders-list tr td:nth-child(5) { width: 100% !important; padding: 10px 0 14px !important; border-top: 1px solid var(--border2); }
+  #admin-orders-list tr td:nth-child(5) button { width: 100% !important; padding: 10px; border-radius: 10px; font-size: 13px; display: block; box-sizing: border-box; }
+
+  /* ══ BUYBACK ══ */
+  #admin-bb-list tr td:nth-child(1) { font-size: 12px; color: var(--txt2); margin-bottom: 4px !important; }
+  #admin-bb-list tr td:nth-child(2) { font-size: 14px; font-weight: 700; margin-bottom: 2px !important; }
+  #admin-bb-list tr td:nth-child(3) { font-size: 13px; color: var(--txt2); margin-bottom: 8px !important; }
+  #admin-bb-list tr td:nth-child(4) { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 8px !important; }
+  #admin-bb-list tr td:nth-child(5) { width: 100% !important; margin-bottom: 6px !important; }
+  #admin-bb-list tr td:nth-child(5) .status-select { width: 100% !important; max-width: 100% !important; font-size: 13px; padding: 9px 12px; border-radius: 10px; box-sizing: border-box !important; display: block; }
+  #admin-bb-list tr td:nth-child(6) { width: 100% !important; padding: 10px 0 14px !important; border-top: 1px solid var(--border2); }
+  #admin-bb-list tr td:nth-child(6) button { width: 100% !important; padding: 10px; border-radius: 10px; font-size: 13px; display: block; box-sizing: border-box; }
+
+  /* Toolbar */
+  .toolbar { flex-direction: column; }
+  .toolbar input, .toolbar select { width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">OVI<span>FONE</span></div>
+    <p class="login-sub">Panou de control administrativ</p>
+    <div class="field"><input type="email" id="auth-email" placeholder="Email admin"></div>
+    <div class="field"><input type="password" id="auth-pass" placeholder="Parolă"></div>
+    <button class="btn-login-main" id="btn-login">Conectare</button>
+    <div id="login-error" style="color:var(--red);margin-top:14px;font-size:13px;font-weight:600;"></div>
+  </div>
+</div>
+
+<!-- MOBILE TOPBAR -->
+<div class="mob-topbar" id="mob-topbar">
+  <span class="mob-brand">OVI<span>FONE</span></span>
+  <button class="mob-hamburger" id="mob-hamburger" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<!-- DASHBOARD -->
+<div id="dashboard-screen">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="2" width="8" height="8" rx="2.2" fill="white"/>
+          <rect x="12" y="2" width="8" height="8" rx="2.2" fill="white" opacity=".6"/>
+          <rect x="2" y="12" width="8" height="8" rx="2.2" fill="white" opacity=".6"/>
+          <rect x="12" y="12" width="8" height="8" rx="2.2" fill="white" opacity=".3"/>
+        </svg>
+      </div>
+      <span class="brand-name">OVI<span>FONE</span></span>
+    </div>
+
+    <div class="nav-section">General</div>
+
+    <div class="nav-item">
+      <button class="nav-btn active" data-target="panel-dashboard">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Dashboard
+      </button>
+    </div>
+
+    <div class="nav-section">Catalog</div>
+
+    <!-- Produse — hover opens floating submenu -->
+    <div class="nav-item" id="nav-produse-item">
+      <button class="nav-btn" id="nav-produse-trigger">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        Produse
+        <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <!-- Submenu -->
+      <div class="nav-float-menu" id="nav-float-produse">
+        <div class="float-inner">
+          <button class="float-item" data-target="panel-gestiune">
+            <div class="float-item-inner">
+              <span>Listă Produse</span>
+            </div>
+          </button>
+          <button class="float-item" data-target="panel-adaugare" id="btn-nav-adauga">
+            <div class="float-item-inner">
+              <span>Adaugă Produs</span>
+              <span class="float-badge">Nou</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section">Vânzări</div>
+
+    <div class="nav-item">
+      <button class="nav-btn" data-target="panel-comenzi">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+        </svg>
+        Comenzi
+      </button>
+    </div>
+
+    <div class="nav-item">
+      <button class="nav-btn" data-target="panel-buyback">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/>
+          <path d="M20.5 9A9 9 0 0 0 5.6 5.6L1 10M23 14l-4.6 4.4A9 9 0 0 1 3.5 15"/>
+        </svg>
+        BuyBack
+      </button>
+    </div>
+
+    <div class="nav-spacer"></div>
+
+    <!-- Theme toggle -->
+    <div class="theme-row">
+      <button class="theme-btn t-active" id="btn-theme-light" title="Mod Luminos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="theme-btn" id="btn-theme-dark" title="Mod Întunecat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+
+    <button class="nav-btn logout" id="btn-logout">
+      <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Deconectare
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- PANEL DASHBOARD -->
+    <div id="panel-dashboard" class="panel active">
+      <!-- Hero Banner -->
+      <div class="dash-hero">
+        <div class="hero-greeting" id="dash-greeting">Bun venit inapoi 👋</div>
+        <div class="hero-title">Dashboard <span style="color:var(--accent);">Ovifone</span></div>
+        <div class="hero-sub">Panou de control · Gestiune magazin</div>
+        <div class="hero-date" id="dash-date"></div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val"><span id="hero-comenzi">—</span></div>
+            <div class="hero-stat-lbl">Comenzi</div>
+          </div>
+          <div class="hero-sep"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-val"><span id="hero-venit">—</span></div>
+            <div class="hero-stat-lbl">Venit lei</div>
+          </div>
+          <div class="hero-sep"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-val"><span id="hero-produse">—</span></div>
+            <div class="hero-stat-lbl">Produse</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="qa-btn qa-accent" onclick="document.querySelector('[data-target=panel-adaugare]').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Adaugă Produs
+        </button>
+        <button class="qa-btn" onclick="document.querySelector('[data-target=panel-comenzi]').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          Comenzi
+        </button>
+        <button class="qa-btn" onclick="document.querySelector('[data-target=panel-gestiune]').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          Catalog
+        </button>
+        <button class="qa-btn" onclick="document.querySelector('[data-target=panel-buyback]').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.5 9A9 9 0 0 0 5.6 5.6L1 10M23 14l-4.6 4.4A9 9 0 0 1 3.5 15"/></svg>
+          BuyBack
+        </button>
+      </div>
+      <div class="dash-layout">
+        <!-- LEFT -->
+        <div class="dash-left">
+          <div class="dash-card" style="margin-bottom:14px;">
+            <div class="dch"><span class="dct">Overview</span></div>
+            <div class="ov-grid">
+              <div class="ov-block">
+                <div class="ov-top">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt2)"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                  <span class="ov-lbl">Comenzi</span>
+                </div>
+                <div class="ov-num" id="stat-comenzi">&#8212;</div>
+                <div class="ov-hint" id="stat-comenzi-noi">se incarca...</div>
+              </div>
+              <div class="ov-sep"></div>
+              <div class="ov-block">
+                <div class="ov-top">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt2)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <span class="ov-lbl">Venit Total</span>
+                </div>
+                <div class="ov-num" id="stat-venit">&#8212;<span class="ov-unit">lei</span></div>
+                <div class="ov-hint">din comenzi plasate</div>
+              </div>
+            </div>
+            <div class="ov-chips">
+              <div class="ov-chip">
+                <div class="ov-chip-ic" style="background:var(--bg);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--txt2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+                <div><div class="ov-chip-val" id="stat-produse">&#8212;</div><div class="ov-chip-lbl">Produse</div></div>
+              </div>
+              <div class="ov-chip">
+                <div class="ov-chip-ic" style="background:var(--accent-soft);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.5 9A9 9 0 0 0 5.6 5.6L1 10"/></svg></div>
+                <div><div class="ov-chip-val" id="stat-bb">&#8212;</div><div class="ov-chip-lbl">BuyBack</div></div>
+              </div>
+              <div class="ov-chip">
+                <div class="ov-chip-ic" style="background:var(--green-soft);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div><div class="ov-chip-val" id="stat-active">&#8212;</div><div class="ov-chip-lbl">Active</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dch"><span class="dct">Comenzi Recente</span><span class="pill pill-o" id="badge-comenzi-active">0 active</span></div>
+            <div id="dash-recent-orders"><div class="empty-dash">Se incarca...</div></div>
+          </div>
+        </div>
+        <!-- RIGHT -->
+        <div class="dash-right">
+          <div class="dash-card" style="margin-bottom:14px;">
+            <div class="dch"><span class="dct">Produse in Catalog</span></div>
+            <div id="dash-produse-list"><div class="empty-dash">Se incarca...</div></div>
+            <div style="padding:12px 20px 16px;"><button class="all-btn" onclick="document.querySelector('[data-target=panel-gestiune]').click()">Toate produsele</button></div>
+          </div>
+          <div class="dash-card">
+            <div class="dch"><span class="dct">Cereri BuyBack</span><span class="pill pill-o" id="badge-bb-noi">0 noi</span></div>
+            <div id="dash-recent-bb"><div class="empty-dash">Se incarca...</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL GESTIUNE -->
+    <div id="panel-gestiune" class="panel">
+      <div class="page-header"><h1 class="page-title">Listă Produse</h1></div>
+      <div class="toolbar">
+        <input type="text" id="search-table" placeholder="🔍  Caută produs sau brand...">
+        <select id="filter-table-cat" style="width:210px;">
+          <option value="toate">Toate Categoriile</option>
+          <option value="telefoane">📱 Telefoane</option>
+          <option value="telefoane altele">📱 Telefoane (Altele)</option>
+          <option value="tablete">📱 Tablete</option>
+          <option value="casti">🎧 Căști</option>
+          <option value="accesorii">🔌 Accesorii</option>
+          <option value="huse">🛡️ Huse</option>
+          <option value="folii">✨ Folii</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Poză</th><th>Produs</th><th>Categorie</th><th>Preț</th><th>Stoc</th><th>Acțiuni</th></tr></thead>
+          <tbody id="admin-product-list"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--txt2);">Se încarcă produsele...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANEL COMENZI -->
+    <div id="panel-comenzi" class="panel">
+      <div class="page-header"><h1 class="page-title">Comenzi</h1></div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ID & Dată</th><th>Client</th><th>Total & Metodă</th><th>Status</th><th>Acțiuni</th></tr></thead>
+          <tbody id="admin-orders-list"><tr><td colspan="5" style="text-align:center;padding:40px;color:var(--txt2);">Se încarcă comenzile...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANEL BUYBACK -->
+    <div id="panel-buyback" class="panel">
+      <div class="page-header"><h1 class="page-title">BuyBack</h1></div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ID & Dată</th><th>Client</th><th>Dispozitiv Oferit</th><th>Preț Estimat</th><th>Status Negociere</th><th>Acțiuni</th></tr></thead>
+          <tbody id="admin-bb-list"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--txt2);">Se încarcă cererile...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANEL ADAUGARE -->
+    <div id="panel-adaugare" class="panel">
+      <div class="page-header"><h1 class="page-title" id="form-title">Adaugă Produs Nou</h1></div>
+      <div style="background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--glass-shadow);padding:32px;transition:background var(--tr);">
+        <input type="hidden" id="edit-id">
+        <input type="hidden" id="edit-image-url">
+        <div class="form-grid">
+          <div class="field"><label>Nume Produs</label><input type="text" id="p-name" placeholder="Ex: iPhone 17 Pro Max"></div>
+          <div class="field"><label>Brand</label><input type="text" id="p-brand" placeholder="Ex: Apple"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Preț Nou (Lei)</label><input type="number" id="p-price" placeholder="7499"></div>
+          <div class="field"><label>Preț Vechi (Lei)</label><input type="number" id="p-old-price" placeholder="7999"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Stoc (Bucăți)</label><input type="number" id="p-stoc" placeholder="Ex: 10" value="0"></div>
+          <div class="field">
+            <label>Categorie</label>
+            <select id="p-cat">
+              <option value="telefoane">Telefoane</option><option value="telefoane altele">Telefoane (Alte Branduri)</option>
+              <option value="tablete">Tablete</option><option value="casti">Căști</option>
+              <option value="accesorii">Accesorii</option><option value="huse">Huse</option><option value="folii">Folii</option>
+            </select>
+          </div>
+        </div>
+        <div class="section-box">
+          <div class="section-box-title">🎨 Culori Produs (Opțional)</div>
+          <p style="font-size:12px;color:var(--txt2);margin-bottom:14px;">Alege nuanța și scrie numele culorii, apoi apasă Adaugă.</p>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;">
+            <input type="color" id="color-picker" value="#000000">
+            <input type="text" id="color-name" placeholder="Nume (ex: Titan)" style="flex:1;margin:0;">
+            <button type="button" id="btn-add-color" style="padding:12px 18px;background:var(--txt);color:var(--white);border:none;border-radius:9px;cursor:pointer;font-weight:700;font-family:inherit;font-size:13px;white-space:nowrap;transition:.2s;">+ Adaugă</button>
+          </div>
+          <div id="colors-container" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          <input type="hidden" id="p-colors">
+        </div>
+        <div id="grup-specific-tech">
+          <div class="form-grid">
+            <div class="field"><label>Stocare (virgulă)</label><input type="text" id="p-storage" placeholder="256GB, 512GB"></div>
+            <div class="field"><label>Sănătate Baterie</label><input type="text" id="p-baterie" placeholder="Ex: 95% sau 100%" value="100%"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Stare Produs</label><select id="p-stare"><option value="Nou">Nou</option><option value="SH">Second Hand (SH)</option></select></div>
+            <div class="field"></div>
+          </div>
+        </div>
+        <div id="grup-specific-casti" style="display:none;">
+          <div class="form-grid">
+            <div class="field"><label>Conectivitate</label><select id="p-conectivitate"><option value="Wireless">Wireless (Fără fir / Bluetooth)</option><option value="Cu fir">Cu fir (Cablu)</option></select></div>
+            <div class="field"></div>
+          </div>
+        </div>
+        <div id="grup-specific-protectie" style="display:none;">
+          <div class="section-box">
+            <div class="section-box-title">Detalii Protecție</div>
+            <div class="form-grid">
+              <div class="field"><label>Compatibilitate</label><input type="text" id="p-compat" placeholder="Ex: Apple, Samsung"></div>
+              <div class="field"><label>Material / Tip</label><input type="text" id="p-material" placeholder="Ex: Silicon, Piele, Sticlă"></div>
+            </div>
+            <div class="field"><label>Caracteristici speciale</label><input type="text" id="p-caracteristici-prot" placeholder="Ex: MagSafe, Anti-șoc, Privacy"></div>
+          </div>
+        </div>
+        <div id="grup-specific-accesorii" style="display:none;">
+          <div class="section-box">
+            <div class="section-box-title">Detalii Accesorii</div>
+            <div class="form-grid">
+              <div class="field"><label>Interfață / Conector</label><input type="text" id="p-conector" placeholder="Ex: USB-C, Lightning"></div>
+              <div class="field"><label>Caracteristici speciale</label><input type="text" id="p-caracteristici-acc" placeholder="Ex: Fast Charge"></div>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label>Descriere (Scurtă)</label><textarea id="p-desc" rows="3"></textarea></div>
+        <div class="field"><label>Specificații (HTML Tabel)</label><textarea id="p-specs" rows="3"></textarea></div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Poză Principală (1 fișier)</label>
+            <input type="file" id="p-image" accept="image/*">
+            <small id="poza-help" style="color:var(--txt2);display:none;font-size:12px;">Lasă gol dacă nu vrei să schimbi poza existentă.</small>
+          </div>
+          <div class="field"><label>Galerie (Mai multe poze)</label><input type="file" id="p-gallery" multiple accept="image/*"></div>
+        </div>
+        <button class="primary-btn" id="btn-upload">Salvează Produsul</button>
+        <button class="primary-btn secondary" id="btn-cancel-edit" style="display:none;">Anulează Editarea</button>
+        <div id="upload-status" style="margin-top:14px;text-align:center;font-weight:700;font-size:14px;"></div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /dashboard-screen -->
+
+<!-- MODALS -->
+<div id="invoice-modal" class="invoice-modal-overlay"><div class="invoice-paper" id="invoice-content"></div></div>
+<div id="bb-modal" class="invoice-modal-overlay"><div class="invoice-paper" id="bb-content" style="max-width:750px;"></div></div>
+
+<script type="module" src="admin.js"></script>
+
+<script type="module">
+import { supabase } from './config.js';
+
+/* ─── DARK / LIGHT MODE ─── */
+const html = document.documentElement;
+const btnL = document.getElementById('btn-theme-light');
+const btnD = document.getElementById('btn-theme-dark');
+setTheme(localStorage.getItem('ovi-theme') || 'light');
+
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  localStorage.setItem('ovi-theme', t);
+  btnL.classList.toggle('t-active', t === 'light');
+  btnD.classList.toggle('t-active', t === 'dark');
+}
+btnL.addEventListener('click', () => setTheme('light'));
+btnD.addEventListener('click', () => setTheme('dark'));
+
+/* ─── NAVIGATION ─── */
+
+/* Helper: navigate to a panel */
+function navTo(targetId) {
+  if (!targetId) return;
+  // mark active nav btn (only .nav-btn with data-target, not the produse trigger)
+  document.querySelectorAll('.nav-btn[data-target]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-target') === targetId);
+  });
+  // mark active float-item
+  document.querySelectorAll('.float-item[data-target]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-target') === targetId);
+  });
+  // show panel
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(targetId);
+  if (target) target.classList.add('active');
+  // trigger lazy load for BuyBack panel
+  if (targetId === 'panel-buyback') {
+    window._bbLoaded = window._bbLoaded || false;
+    if (!window._bbLoaded) {
+      import('./admin.js').then(() => {}).catch(() => {});
+      window._bbLoaded = true;
+    }
+  }
+}
+
+/* Main nav buttons */
+document.querySelectorAll('.nav-btn[data-target]').forEach(btn => {
+  btn.addEventListener('click', () => navTo(btn.getAttribute('data-target')));
+});
+
+/* Float-item buttons (produse submenu) */
+document.querySelectorAll('.float-item[data-target]').forEach(btn => {
+  btn.addEventListener('click', () => navTo(btn.getAttribute('data-target')));
+});
+
+/* Produse trigger — toggle submenu, does NOT navigate */
+const produseItem = document.getElementById('nav-produse-item');
+const produseTrigger = document.getElementById('nav-produse-trigger');
+if (produseTrigger) {
+  produseTrigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    produseItem.classList.toggle('submenu-open');
+  });
+}
+
+/* Close submenu when clicking outside ON DESKTOP ONLY */
+document.addEventListener('click', (e) => {
+  if (window.innerWidth > 900 && produseItem && !produseItem.contains(e.target)) {
+    produseItem.classList.remove('submenu-open');
+  }
+});
+
+/* ─── DASHBOARD DATA ─── */
+const ora   = new Date().getHours();
+const salut = ora < 12 ? 'Bună dimineața' : ora < 18 ? 'Bună ziua' : 'Bună seara';
+const { data: { user } } = await supabase.auth.getUser();
+const email = user?.email?.split('@')[0] || 'Admin';
+document.getElementById('dash-greeting').textContent = `${salut}, ${email} 👋`;
+
+/* Date in hero */
+const now = new Date();
+const ziua = now.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dateEl = document.getElementById('dash-date');
+if(dateEl) dateEl.textContent = ziua.charAt(0).toUpperCase()+ziua.slice(1);
+
+async function populateDashboard() {
+  /* Produse */
+  const { data: produse, count: nr } = await supabase.from('produse').select('*', { count: 'exact' }).order('created_at',{ascending:false}).limit(5);
+  animateCount('stat-produse', nr ?? 0);
+  const heroP = document.getElementById('hero-produse');
+  if(heroP) heroP.textContent = (nr ?? 0).toLocaleString('ro-RO');
+  const prodEl = document.getElementById('dash-produse-list');
+  const ps = produse || [];
+  if(ps.length === 0){
+    prodEl.innerHTML = '<div class="empty-dash">Nu exista produse in catalog.</div>';
+  } else {
+    prodEl.innerHTML = ps.map(p => {
+      const img = p.imagine_url ? `<img class="prod-img" src="${p.imagine_url}" alt="">` : `<div class="prod-img-ph">📱</div>`;
+      const stoc = (p.stoc||0) > 0 ? `<span class="prod-stock ps-ok">${p.stoc} buc</span>` : `<span class="prod-stock ps-no">Stoc 0</span>`;
+      const cat = p.categorie ? p.categorie.charAt(0).toUpperCase()+p.categorie.slice(1) : '';
+      return `<div class="prod-row">
+        ${img}
+        <div style="flex:1;min-width:0;">
+          <div class="prod-name">${p.nume}</div>
+          <div class="prod-cat">${cat}</div>
+        </div>
+        <div class="prod-right">
+          <div class="prod-price">${p.pret} lei</div>
+          ${stoc}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  /* Comenzi */
+  const { data: c0 } = await supabase.from('comenzi').select('id,status,total,created_at,nume_complet').order('created_at',{ascending:false});
+  const c = c0 || [];
+  animateCount('stat-comenzi', c.length);
+  const heroC = document.getElementById('hero-comenzi');
+  if(heroC) heroC.textContent = c.length.toLocaleString('ro-RO');
+  const active = c.filter(x => x.status !== 'Anulata' && x.status !== 'Finalizata');
+  const elCNoi = document.getElementById('stat-comenzi-noi');
+  if(elCNoi) elCNoi.textContent = `${active.length} active`;
+  const elBadgeC = document.getElementById('badge-comenzi-active');
+  if(elBadgeC) elBadgeC.textContent = `${active.length} active`;
+  const actEl = document.getElementById('stat-active');
+  if(actEl) animateCount('stat-active', active.length);
+  const venit = c.filter(x => x.status !== 'Anulata').reduce((s, x) => s + (Number(x.total)||0), 0);
+  const elVenit = document.getElementById('stat-venit');
+  if(elVenit) elVenit.innerHTML = `${venit.toLocaleString('ro-RO')}<small>lei</small>`;
+  const heroV = document.getElementById('hero-venit');
+  if(heroV) heroV.textContent = venit.toLocaleString('ro-RO');
+
+  /* Comenzi recente */
+  const recente = c.filter(x => x.status !== 'Anulata').slice(0, 6);
+  const ordEl = document.getElementById('dash-recent-orders');
+  ordEl.innerHTML = recente.length === 0
+    ? '<div class="empty-dash">Nu există comenzi momentan.</div>'
+    : recente.map(o => `
+      <div class="ord-row">
+        <div><div class="ord-name">${o.nume_complet}</div><div class="ord-meta">#${o.id} · ${new Date(o.created_at).toLocaleDateString('ro-RO')}</div></div>
+        <div class="ord-r">
+          <span class="spill" style="${stClr(o.status)}">${o.status}</span>
+          <span class="ord-price">${o.total} lei</span>
+        </div>
+      </div>`).join('');
+
+  /* BuyBack */
+  const { data: b0 } = await supabase.from('cereri_buyback').select('id,status,created_at,nume,brand,model,pret_estimat').order('created_at',{ascending:false});
+  const bb = b0 || [];
+  animateCount('stat-bb', bb.length);
+  const noi = bb.filter(x => !x.status || x.status === 'Nou').length;
+  const elBBNoi = document.getElementById('stat-bb-noi');
+  if(elBBNoi) elBBNoi.textContent = `${noi} neconsultate`;
+  const elBadgeBB = document.getElementById('badge-bb-noi');
+  if(elBadgeBB) elBadgeBB.textContent = `${noi} noi`;
+  const bbEl = document.getElementById('dash-recent-bb');
+  if(bbEl) bbEl.innerHTML = bb.length === 0
+    ? '<div class="empty-dash">Nu există cereri BuyBack momentan.</div>'
+    : bb.slice(0, 6).map(b => `
+      <div class="bb-row">
+        <div><div class="bb-dev">${b.brand} ${b.model}</div><div class="bb-cli">${b.nume?.toUpperCase()} · #${b.id}</div></div>
+        <span class="bb-price">${b.pret_estimat}</span>
+      </div>`).join('');
+}
+
+function stClr(s) {
+  const v = (s||'').toLowerCase();
+  if(v.includes('platita')||v.includes('finalizat')) return 'background:#DCFCE7;color:#166534;';
+  if(v.includes('anulat')||v.includes('eroare'))    return 'background:#FEE2E2;color:#DC2626;';
+  if(v.includes('expediat')||v.includes('curier'))  return 'background:#E0E7FF;color:#3730A3;';
+  return 'background:#FEF08A;color:#854D0E;';
+}
+
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  const start = 0;
+  const duration = 900;
+  const startTime = performance.now();
+  function update(now) {
+    const elapsed = Math.min(now - startTime, duration);
+    const progress = 1 - Math.pow(1 - elapsed/duration, 3);
+    const current = Math.round(start + (target - start) * progress);
+    el.textContent = current.toLocaleString('ro-RO');
+    if(elapsed < duration) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const { data: { session } } = await supabase.auth.getSession();
+if(session) populateDashboard();
+supabase.auth.onAuthStateChange((ev) => {
+  if(ev === 'SIGNED_IN') setTimeout(populateDashboard, 600);
+});
+
+/* ─── MOBILE SIDEBAR ─── */
+const sidebar   = document.querySelector('.sidebar');
+const hamburger = document.getElementById('mob-hamburger');
+const backdrop  = document.getElementById('sidebar-backdrop');
+
+function openSidebar() {
+  sidebar.classList.add('open');
+  hamburger.classList.add('open');
+  backdrop.classList.add('visible');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  hamburger.classList.remove('open');
+  backdrop.classList.remove('visible');
+  document.body.style.overflow = '';
+  document.getElementById('nav-produse-item')?.classList.remove('submenu-open');
+}
+
+hamburger?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+});
+
+/* ONLY the backdrop closes the sidebar — clicks inside sidebar NEVER bubble to backdrop */
+backdrop?.addEventListener('click', closeSidebar);
+sidebar?.addEventListener('click', (e) => e.stopPropagation());
+
+/* Nav links: navigate then close */
+document.querySelectorAll('.nav-btn[data-target], .float-item[data-target]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (window.innerWidth <= 900) setTimeout(closeSidebar, 100);
+  });
+});
+
+/* Show/hide topbar in sync with dashboard visibility */
+const mobTopbar = document.getElementById('mob-topbar');
+const dashScreen = document.getElementById('dashboard-screen');
+function syncTopbar() {
+  const isVisible = dashScreen.style.display === 'flex';
+  mobTopbar.classList.toggle('visible', isVisible);
+}
+/* Watch for style changes on dashboard-screen */
+new MutationObserver(syncTopbar).observe(dashScreen, { attributes: true, attributeFilter: ['style'] });
+syncTopbar();
+</script>
+</body>
+</html>

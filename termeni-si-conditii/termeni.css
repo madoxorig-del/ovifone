@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════
+   OVIFONE — PAGINA TERMENI SI CONDITII / LEGAL
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --accent: #e35b00;
+  --txt: #1d1d1f;
+  --txt2: #86868b;
+  --border: rgba(0,0,0,.08);
+  --bg: #fbfbfd;
+  --bg-card: #ffffff;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+body { background: var(--bg); }
+
+.legal-main {
+  padding-top: 100px;
+  padding-bottom: 80px;
+  min-height: calc(100vh - 64px);
+  overflow-y: scroll !important;
+}
+
+/* --- HEADER PAGINA --- */
+.legal-header {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 60px;
+}
+.lh-container { max-width: 800px; margin: 0 auto; }
+.lh-badge {
+  display: inline-block; padding: 6px 14px; border-radius: 20px;
+  background: rgba(227,91,0,.08); color: var(--accent);
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px;
+}
+.lh-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(32px, 5vw, 48px); font-weight: 900; color: var(--txt);
+  letter-spacing: -.02em; margin: 0 0 16px; line-height: 1.1;
+}
+.lh-subtitle { font-size: 15px; color: var(--txt2); margin: 0; }
+.lh-subtitle strong { color: var(--txt); }
+
+
+/* --- GRID LAYOUT --- */
+.legal-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* --- SIDEBAR STICKY --- */
+.legal-sidebar { position: relative; }
+.ls-sticky {
+  position: sticky;
+  top: 100px; /* Lasa loc sub navbar-ul global cand faci scroll */
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+.ls-title {
+  font-size: 13px; font-weight: 700; color: var(--txt2);
+  text-transform: uppercase; letter-spacing: .06em;
+  margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.ls-nav { display: flex; flex-direction: column; gap: 8px; }
+.ls-nav a {
+  font-size: 14px; font-weight: 500; color: var(--txt2);
+  text-decoration: none; padding: 6px 10px; border-radius: 8px;
+  transition: all .2s; border-left: 2px solid transparent;
+}
+.ls-nav a:hover { color: var(--txt); background: rgba(0,0,0,.03); }
+.ls-nav a.active {
+  color: var(--accent); font-weight: 700;
+  background: rgba(227,91,0,.05); border-left-color: var(--accent);
+}
+
+/* --- CONTINUT TEXT --- */
+.legal-content {
+  background: var(--bg-card);
+  padding: 40px 60px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,.03);
+}
+
+.l-section {
+  margin-bottom: 48px;
+  /* Scroll margin asigura ca atunci cand dai click pe un link din sidebar, 
+     titlul sectiunii nu se ascunde sub meniul global de sus */
+  scroll-margin-top: 100px; 
+}
+.l-section:last-of-type { margin-bottom: 30px; }
+
+.lead-text { font-size: 18px; line-height: 1.6; color: var(--txt); font-weight: 500; margin-bottom: 40px; }
+
+.l-section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px; font-weight: 800; color: var(--txt);
+  margin: 0 0 20px; letter-spacing: -.01em;
+}
+
+.l-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.l-list li {
+  position: relative; padding-left: 24px;
+  font-size: 16px; color: var(--txt2); line-height: 1.6;
+}
+.l-list li::before {
+  content: ''; position: absolute; left: 0; top: 10px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); opacity: .7;
+}
+
+.l-link { color: var(--accent); text-decoration: none; transition: opacity .2s; }
+.l-link:hover { text-decoration: underline; opacity: .8; }
+.l-link-bold { color: var(--txt); font-weight: 700; text-decoration: underline; transition: color .2s; }
+.l-link-bold:hover { color: var(--accent); }
+
+/* --- SECTIUNE CONTACT EXTRA --- */
+.legal-contact {
+  margin-top: 50px; padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.legal-contact h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; margin: 0 0 10px; }
+.legal-contact p { font-size: 16px; color: var(--txt2); line-height: 1.6; margin: 0; }
+
+
+/* --- ANIMATII REVEAL --- */
+[data-reveal="true"] { opacity: 0; transform: translateY(20px); }
+[data-reveal="true"].is-revealed { animation: fadeUp .6s var(--ease) forwards; }
+
+
+/* --- RESPONSIVITATE --- */
+@media (max-width: 960px) {
+  .legal-layout { grid-template-columns: 1fr; gap: 40px; }
+  .legal-sidebar { display: none; } /* Ascundem sidebar-ul pe mobil pt simplitate */
+  .legal-content { padding: 40px; }
+}
+
+@media (max-width: 600px) {
+  .legal-header { padding: 40px 20px; margin-bottom: 30px; }
+  .lh-title { font-size: 28px; }
+  .legal-content { padding: 30px 20px; border-radius: 16px; }
+  .lead-text { font-size: 16px; }
+  .l-section h2 { font-size: 20px; }
+  .l-list li { font-size: 15px; }
+}

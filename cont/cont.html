@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contul Meu - Ovifone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="contstyle.css">
+<script type="module" src="../script.js"></script>
+<script type="module" src="contscript.js"></script>
+<script src="../navbar.js"></script>
+<script src="../footer.js"></script>
+</head>
+<body>
+<div class="site-wrapper">
+
+  <ovifone-nav base="../"></ovifone-nav>
+
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-split">
+
+      <div class="auth-left">
+        <div class="auth-left-inner">
+          <div class="auth-brand-tag">
+            <div class="css-logo-icon abt-icon"><div class="css-logo-speaker"></div><div class="css-logo-button"></div></div>
+            <span class="css-logo-text">OVIFONE</span>
+          </div>
+          <h1 class="auth-left-h1">Telefoane<br><em>premium</em>,<br>prețuri corecte.</h1>
+          <p class="auth-left-sub">Contul tău — comenzi, garanții, livrare expresă, toate într-un loc.</p>
+          <ul class="auth-perks">
+            <li><div class="ap-dot"></div>Garanție 12 luni pe orice produs</li>
+            <li><div class="ap-dot"></div>Livrare gratuită în 24–48 ore</li>
+            <li><div class="ap-dot"></div>Retur gratuit 14 zile</li>
+            <li><div class="ap-dot"></div>Plata in rate fara dobanda</li>
+          </ul>
+        </div>
+        <div class="auth-left-deco">
+          <div class="ald-phone">
+            <div class="ald-notch"></div>
+            <div class="ald-screen"></div>
+          </div>
+          <div class="ald-circle c1"></div>
+          <div class="ald-circle c2"></div>
+          <div class="ald-circle c3"></div>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-right-inner">
+
+          <div class="auth-tabs-row">
+            <button class="a-tab active" data-form="login">Autentificare</button>
+            <button class="a-tab" data-form="register">Cont nou</button>
+            <div class="a-tab-line" id="a-tab-line"></div>
+          </div>
+
+          <form class="a-form active" id="form-login" novalidate>
+            <div class="a-form-head">
+              <h2>Bun venit!</h2>
+              <p>Intră în contul tău Ovifone</p>
+            </div>
+
+            <div class="af-field">
+              <label>Email</label>
+              <div class="af-input-wrap">
+                <svg class="af-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <input type="email" class="af-input" id="li-email" placeholder="nume@email.com" autocomplete="email">
+              </div>
+              <span class="af-err" id="e-li-email"></span>
+            </div>
+
+            <div class="af-field">
+              <label>Parolă</label>
+              <div class="af-input-wrap">
+                <svg class="af-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input type="password" class="af-input" id="li-pass" placeholder="••••••••" autocomplete="current-password">
+                <button type="button" class="af-eye" data-t="li-pass">
+                  <svg class="eye-open" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="eye-shut" style="display:none" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+              <span class="af-err" id="e-li-pass"></span>
+            </div>
+
+            <div class="af-row">
+              <label class="af-check"><input type="checkbox" id="li-remember"><span class="af-check-box"></span><span>Ține-mă minte</span></label>
+              <a href="#" class="af-forgot">Ai uitat parola?</a>
+            </div>
+
+            <button type="submit" class="af-submit" id="btn-login">
+              <span class="af-submit-txt">Autentifică-te</span>
+              <span class="af-spin" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" class="spin-anim"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.3)" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>
+            </button>
+
+            <div class="af-or"><span>sau autentifică-te cu</span></div>
+            <div class="af-social">
+              <button type="button" class="af-soc-btn"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</button>
+            </div>
+            
+            <div class="af-switch-wrap">
+              <p class="af-switch">Client nou? <button type="button" class="af-switch-btn" data-to="register">Creează un cont</button></p>
+            </div>
+          </form>
+
+          <form class="a-form" id="form-register" novalidate>
+            <div class="a-form-head">
+              <h2>Creează cont</h2>
+              <p>Simplu, rapid și securizat</p>
+            </div>
+
+            <div class="af-field-row">
+              <div class="af-field">
+                <label>Prenume</label>
+                <div class="af-input-wrap"><input type="text" class="af-input" id="rg-fname" placeholder="Prenumele tău"></div>
+                <span class="af-err" id="e-rg-fname"></span>
+              </div>
+              <div class="af-field">
+                <label>Nume</label>
+                <div class="af-input-wrap"><input type="text" class="af-input" id="rg-lname" placeholder="Numele tău"></div>
+              </div>
+            </div>
+
+            <div class="af-field">
+              <label>Email</label>
+              <div class="af-input-wrap">
+                <svg class="af-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <input type="email" class="af-input" id="rg-email" placeholder="nume@email.com">
+              </div>
+              <span class="af-err" id="e-rg-email"></span>
+            </div>
+
+            <div class="af-field">
+              <label>Parolă</label>
+              <div class="af-input-wrap">
+                <svg class="af-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input type="password" class="af-input" id="rg-pass" placeholder="Min. 8 caractere">
+                <button type="button" class="af-eye" data-t="rg-pass">
+                  <svg class="eye-open" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="eye-shut" style="display:none" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+              <div class="pw-bar"><div class="pw-bar-fill" id="pw-bar-fill"></div></div>
+              <span class="af-err" id="e-rg-pass"></span>
+            </div>
+
+            <label class="af-check terms-chk">
+              <input type="checkbox" id="rg-terms">
+              <span class="af-check-box"></span>
+              <span>Sunt de acord cu <a href="/termeni-si-conditii/termeni.html" class="af-lnk">Termenii și Condițiile</a></span>
+            </label>
+            <span class="af-err" id="e-rg-terms"></span>
+
+            <button type="submit" class="af-submit" id="btn-register">
+              <span class="af-submit-txt">Creează cont</span>
+              <span class="af-spin" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" class="spin-anim"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.3)" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>
+            </button>
+
+            <div class="af-or"><span>sau înscrie-te cu</span></div>
+            <div class="af-social">
+              <button type="button" class="af-soc-btn"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</button>
+            </div>
+
+            <div class="af-switch-wrap">
+              <p class="af-switch">Ai deja un cont? <button type="button" class="af-switch-btn" data-to="login">Autentifică-te</button></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="profile-screen" id="profile-screen" style="display:none">
+
+    <div class="ph-wrap">
+      <div class="ph-card">
+        <div class="ph-avatar-col">
+          <div class="ph-avatar" id="ph-avatar">
+            <span id="ph-initials">U</span>
+            <button class="ph-cam" id="ph-cam" title="Schimbă poza">
+              <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </button>
+          </div>
+          <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+        </div>
+        <div class="ph-info-col">
+          <div class="ph-name-row">
+            <h1 id="ph-name">Utilizator Nou</h1>
+            <span class="ph-verified"><svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg> Verificat</span>
+          </div>
+          <p class="ph-email" id="ph-email">email@exemplu.com</p>
+          <p class="ph-since">Membru nou</p>
+        </div>
+        <div class="ph-stats-col">
+          <div class="ph-stat"><span class="ph-stat-n" data-count="0">0</span><span class="ph-stat-l">Comenzi</span></div>
+          <div class="ph-stat-sep"></div>
+          <div class="ph-stat"><span class="ph-stat-n" data-count="0">0</span><span class="ph-stat-l">Adrese</span></div>
+          <div class="ph-stat-sep"></div>
+          <div class="ph-stat"><span class="ph-stat-n" data-count="0">0</span><span class="ph-stat-l">Favorite</span></div>
+        </div>
+        <button class="ph-logout" id="logout-btn">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Deconectare
+        </button>
+      </div>
+    </div>
+
+    <div class="pb-layout">
+
+      <aside class="pb-sidebar">
+        <nav class="pnav">
+          <button class="pn-item active" data-section="profil">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profilul Meu</span>
+          </button>
+          <button class="pn-item" data-section="comenzi">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+            <span>Comenzi</span><span class="pn-badge" id="bdg-comenzi" style="display:none">0</span>
+          </button>
+          <button class="pn-item" data-section="adrese">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Adrese</span>
+          </button>
+          <button class="pn-item" data-section="favorite">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span>Favorite</span><span class="pn-badge" id="bdg-favorite" style="display:none">0</span>
+          </button>
+          <button class="pn-item" data-section="setari">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Setări</span>
+          </button>
+        </nav>
+      </aside>
+
+      <div class="pb-content">
+
+        <section class="psec active" id="sec-profil">
+          <div class="sec-hd"><h2>Profilul Meu</h2><p>Actualizează datele personale</p></div>
+
+          <div class="pcard">
+            <div class="pcard-lbl">Date personale</div>
+            <div class="pgrid">
+              <div class="pf"><label>Prenume</label><input type="text" class="pi" id="pf-fname"></div>
+              <div class="pf"><label>Nume</label><input type="text" class="pi" id="pf-lname"></div>
+              <div class="pf full"><label>Email</label>
+                <div class="pi-wrap"><input type="email" class="pi" id="pf-email" readonly style="background:#f5f5f7; color:#86868b; cursor:not-allowed;">
+                <span class="pi-ok"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#28a745" stroke-width="2.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg></span></div>
+              </div>
+              <div class="pf"><label>Telefon</label><input type="tel" class="pi" id="pf-phone" placeholder="+40 7xx xxx xxx"></div>
+              <div class="pf"><label>Data nașterii</label><input type="date" class="pi" id="pf-dob"></div>
+            </div>
+            <div class="pcard-foot">
+              <button class="pbtn-p" id="save-profile">Salvează Datele</button>
+            </div>
+          </div>
+
+          <div class="pcard mt20">
+            <div class="pcard-lbl">Schimbă parola</div>
+            <div class="pgrid">
+              <div class="pf full"><label>Parola curentă</label>
+                <div class="pi-pw"><input type="password" class="pi" id="pf-oldpw" placeholder="••••••••">
+                <button type="button" class="pi-eye" data-t="pf-oldpw"><svg class="eye-open" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-shut" style="display:none" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                </div>
+              </div>
+              <div class="pf"><label>Parolă nouă</label>
+                <div class="pi-pw"><input type="password" class="pi" id="pf-newpw" placeholder="Min. 8 caractere">
+                <button type="button" class="pi-eye" data-t="pf-newpw"><svg class="eye-open" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-shut" style="display:none" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                </div>
+                <div class="pw-bar"><div class="pw-fill" id="pw-fill"></div></div>
+                <span class="pw-lbl" id="pw-lbl"></span>
+              </div>
+              <div class="pf"><label>Confirmă parola</label>
+                <div class="pi-pw"><input type="password" class="pi" id="pf-confpw" placeholder="Repetă parola">
+                <button type="button" class="pi-eye" data-t="pf-confpw"><svg class="eye-open" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-shut" style="display:none" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="pcard-foot">
+              <button class="pbtn-g" id="save-password">Actualizează parola</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="psec" id="sec-comenzi">
+          <div class="sec-hd"><h2>Comenzile Mele</h2><p>Istoricul achizițiilor tale</p></div>
+          <div class="orders-list">
+            <div class="empty-state">
+              <div class="es-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></div>
+              <h3>Nu ai nicio comandă</h3>
+              <p>Când vei plasa o comandă, aceasta va fi afișată aici pentru a-i urmări statusul.</p>
+              <a href="../index.html" class="pbtn-p" style="text-decoration:none;">Descoperă oferte</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="psec" id="sec-adrese">
+          <div class="sec-hd"><h2>Adresele Mele</h2><p>Gestionează adresele de livrare</p></div>
+          <div class="agrid" id="addr-grid">
+            <button class="acard-add" id="open-addr-modal">
+              <div class="acard-add-ico"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.8" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+              <span>Adaugă o adresă nouă</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="psec" id="sec-favorite">
+          <div class="sec-hd"><h2>Favorite</h2><p>Produse salvate</p></div>
+          <div class="wgrid" id="wish-grid">
+             <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="es-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+              <h3>Nu ai produse favorite</h3>
+              <p>Salvează produsele pe care ți le dorești pentru a le găsi mai ușor mai târziu.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="psec" id="sec-setari">
+          <div class="sec-hd"><h2>Setări</h2><p>Preferințe și notificări</p></div>
+          <div class="pcard">
+            <div class="pcard-lbl">Notificări email</div>
+            <div class="tog-list">
+              <div class="tog-row"><div class="tinfo"><strong>Confirmare comenzi</strong><span>Email la fiecare comandă</span></div><label class="tog-sw"><input type="checkbox" checked><span class="tsw-track"><span class="tsw-th"></span></span></label></div>
+              <div class="tog-row"><div class="tinfo"><strong>Status livrare</strong><span>Actualizări despre colet</span></div><label class="tog-sw"><input type="checkbox" checked><span class="tsw-track"><span class="tsw-th"></span></span></label></div>
+              <div class="tog-row"><div class="tinfo"><strong>Oferte & Promoții</strong><span>Cele mai bune deals</span></div><label class="tog-sw"><input type="checkbox"><span class="tsw-track"><span class="tsw-th"></span></span></label></div>
+              <div class="tog-row"><div class="tinfo"><strong>Newsletter</strong><span>Noutăți săptămânale</span></div><label class="tog-sw"><input type="checkbox"><span class="tsw-track"><span class="tsw-th"></span></span></label></div>
+            </div>
+          </div>
+          <div class="pcard mt20 danger-card">
+            <div class="pcard-lbl danger-lbl">Zonă de pericol</div>
+            <div class="danger-row"><div class="tinfo"><strong>Șterge contul</strong><span>Acțiune ireversibilă. Toate datele vor fi șterse.</span></div><button class="pbtn-danger">Șterge contul</button></div>
+          </div>
+        </section>
+
+      </div></div><div class="mob-nav" id="mob-nav">
+      <button class="mn-item active" data-section="profil"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Profil</span></button>
+      <button class="mn-item" data-section="comenzi"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg><span>Comenzi</span></button>
+      <button class="mn-item" data-section="adrese"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Adrese</span></button>
+      <button class="mn-item" data-section="favorite"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>Favorite</span></button>
+      <button class="mn-item" data-section="setari"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Setări</span></button>
+    </div>
+
+  </main>
+
+  <div class="pmodal-bg" id="addr-modal">
+    <div class="pmodal">
+      <div class="pmodal-hd"><h3 id="addr-modal-title">Adresă nouă</h3><button class="pmodal-x" id="close-addr-modal"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
+      <div class="pmodal-bd">
+        <div class="pgrid">
+          <div class="pf"><label>Prenume</label><input type="text" class="pi" id="am-fname" placeholder="Prenume"></div>
+          <div class="pf"><label>Nume</label><input type="text" class="pi" id="am-lname" placeholder="Nume"></div>
+          <div class="pf full"><label>Stradă și număr</label><input type="text" class="pi" id="am-street" placeholder="Str. Exemplu nr. 1, ap. 2"></div>
+          <div class="pf"><label>Oraș</label><input type="text" class="pi" id="am-city" placeholder="București"></div>
+          <div class="pf"><label>Cod poștal</label><input type="text" class="pi" id="am-zip" placeholder="000000"></div>
+          <div class="pf full"><label>Telefon</label><input type="tel" class="pi" id="am-phone" placeholder="+40 7xx xxx xxx"></div>
+        </div>
+      </div>
+      <div class="pmodal-ft"><button class="pbtn-g" id="cancel-addr">Anulează</button><button class="pbtn-p" id="save-addr">Salvează adresa</button></div>
+    </div>
+  </div>
+
+  <div class="p-toast" id="p-toast"><div class="p-toast-ic" id="p-toast-ic"></div><span id="p-toast-msg"></span></div>
+
+  <ovifone-footer base="../"></ovifone-footer>
+
+</div>
+<div class="overlay-modal" id="search-modal"><div class="modal-content"><button class="close-btn"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><div class="search-form-wrapper"><input type="text" class="search-input" placeholder="Caută produse..."><button class="search-submit"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></div></div></div>
+</body>
+</html>

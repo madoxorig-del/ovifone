@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Coș de Cumpărături | Ovifone - Premium Devices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="cstyle.css">
+<script type="module" src="../script.js"></script>
+
+<script type="module" src="cscript.js"></script>
+
+<script src="../navbar.js"></script>
+<script src="../footer.js"></script>
+</head>
+<body>
+<div class="site-wrapper">
+    <ovifone-nav base="../"></ovifone-nav>
+
+    <main class="main-content cart-page-main">
+        <div class="cart-container-main">
+            <h1 class="cart-page-title">Coșul tău de cumpărături</h1>
+            
+            <div class="empty-cart-state" id="empty-cart-state">
+                <div class="empty-icon-wrapper">
+                    <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                </div>
+                <h2>Coșul tău este gol momentan</h2>
+                <p>Pare că nu ai adăugat încă niciun dispozitiv premium în coș. Explorează gama noastră de telefoane și accesorii pentru a găsi oferta perfectă.</p>
+                <div class="empty-actions">
+                    <a href="../index.html" class="btn-outline-premium">Pagina Principală</a>
+                </div>
+            </div>
+
+            <div class="cart-grid-layout" id="cart-grid-layout">
+                <div class="cart-items-column">
+                    <div class="cart-items-header">
+                        <span class="h-prod">Detalii Produs</span>
+                        <span class="h-qty">Cantitate</span>
+                        <span class="h-total">Subtotal</span>
+                    </div>
+                    <div class="cart-items-wrapper" id="cart-items-wrapper"></div>
+                    
+                    <div class="cart-extra-info">
+                        <div class="extra-card">
+                            <div class="extra-icon"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+                            <div class="extra-text">
+                                <strong>Livrare rapidă și sigură</strong>
+                                <p>Toate comenzile sunt procesate în 24h și livrate în siguranță maximă.</p>
+                            </div>
+                        </div>
+                        <div class="extra-card">
+                            <div class="extra-icon"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                            <div class="extra-text">
+                                <strong>Garanție extinsă</strong>
+                                <p>Fiecare dispozitiv achiziționat beneficiază de garanție și suport tehnic dedicat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary-column">
+                    <div class="summary-card-premium">
+                        <h2 class="summary-card-title">Sumar Comandă</h2>
+                        <div class="summary-details">
+                            <div class="summary-row-item">
+                                <span class="row-label">Valoare produse</span>
+                                <span class="row-value" id="summary-subtotal">0,00 lei</span>
+                            </div>
+                            <div class="summary-row-item">
+                                <span class="row-label">Cost livrare</span>
+                                <span class="row-value green-text">30 lei</span>
+                            </div>
+                            <div class="summary-row-item">
+                                <span class="row-label">TVA Inclus</span>
+                                <span class="row-value">Da</span>
+                            </div>
+                            <div class="summary-separator"></div>
+                            <div class="summary-row-item total-final">
+                                <span class="row-label">Total de plată</span>
+                                <span class="row-value" id="summary-total">0,00 lei</span>
+                            </div>
+                            <a href="../checkout/checkout.html" class="btn-checkout-final" id="checkout-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                Finalizează Comanda
+                            </a>
+                            <p class="secure-notice">
+                                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                Checkout securizat SSL pe 256-biți
+                            </p>
+                            <div class="payment-badges-row">
+                                <img src="../img/Visa.png" alt="Visa" width="40">
+                                <img src="../img/mastercard.png" alt="Mastercard" width="40">
+                                <img src="../img/Appel-logo.png" alt="Apple Pay" width="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="cross-sell-section" id="cross-sell-container" style="display: none;">
+                <h3 class="cross-sell-title">Completați experiența</h3>
+                <div class="cross-sell-grid" id="dynamic-cross-sell-grid">
+                    </div>
+            </section>
+
+        </div>
+    </main>
+
+    <ovifone-footer base="../"></ovifone-footer>
+</div>
+</body>
+</html>

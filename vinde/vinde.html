@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vinde Dispozitivul - Ovifone Premium BuyBack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="vindestyle.css">
+<script type="module" src="../script.js"></script>
+<script type="module" src="vindescript.js"></script>
+<script src="../navbar.js"></script>
+<script src="../footer.js"></script>
+</head>
+<body>
+<div class="site-wrapper">
+
+  <ovifone-nav base="../"></ovifone-nav>
+
+  <main class="vinde-main">
+    <div class="v-bg-decorations">
+      <div class="v-blob v-blob-1"></div>
+      <div class="v-blob v-blob-2"></div>
+    </div>
+
+    <div class="vinde-container">
+      <div class="vinde-split">
+        
+        <div class="vf-panel" data-reveal="true">
+          <div class="vf-header">
+            <div class="vf-badge-row">
+              <div class="vf-badge">Trade-In</div>
+              <button class="vbtn-reset" id="top-reset-btn" title="Resetează formularul">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg> 
+                Reset
+              </button>
+            </div>
+            <h1 class="vf-title">Transformă vechiul device în bani.</h1>
+            <p class="vf-subtitle">Evaluează-ți telefonul în 4 pași simpli și primește banii pe loc sau reducere la un device nou.</p>
+          </div>
+
+          <div class="vf-stepper-wrap">
+            <div class="vf-stepper">
+              <div class="step active" data-step="1"><div class="step-ring"><span class="step-num">1</span></div><span class="step-lbl">Device</span></div>
+              <div class="step-line"><div class="step-line-fill"></div></div>
+              <div class="step" data-step="2"><div class="step-ring"><span class="step-num">2</span></div><span class="step-lbl">Specificații</span></div>
+              <div class="step-line"><div class="step-line-fill"></div></div>
+              <div class="step" data-step="3"><div class="step-ring"><span class="step-num">3</span></div><span class="step-lbl">Stare</span></div>
+              <div class="step-line"><div class="step-line-fill"></div></div>
+              <div class="step" data-step="4"><div class="step-ring"><span class="step-num">4</span></div><span class="step-lbl">Ofertă</span></div>
+            </div>
+          </div>
+
+          <div class="vf-body" id="wizard-body">
+            
+            <div class="form-step active" id="step-1">
+              <h3 class="step-title">Ce dispozitiv vinzi?</h3>
+              
+              <div class="vf-field mt-20">
+                <label>Tip Dispozitiv</label>
+                <div class="vf-chips" id="type-chips">
+                  <label class="v-chip"><input type="radio" name="deviceType" value="Telefon"><span>Telefon</span></label>
+                  <label class="v-chip"><input type="radio" name="deviceType" value="Tabletă"><span>Tabletă / iPad</span></label>
+                  <label class="v-chip"><input type="radio" name="deviceType" value="Laptop"><span>Laptop / Mac</span></label>
+                </div>
+              </div>
+
+              <div class="vf-row-2 mt-20">
+                <div class="vf-field">
+                  <label>Producător</label>
+                  <input type="text" class="vf-input" id="v-brand" placeholder="Ex: Apple, Samsung, Xiaomi">
+                </div>
+                <div class="vf-field">
+                  <label>Model Exact</label>
+                  <input type="text" class="vf-input" id="v-model" placeholder="Ex: iPhone 14 Pro, iPad Air 5">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-step" id="step-2">
+              <h3 class="step-title">Specifică detalii tehnice</h3>
+              
+              <div class="vf-field mt-20">
+                <label>Capacitate de stocare</label>
+                <div class="vf-chips" id="storage-chips">
+                  <label class="v-chip"><input type="radio" name="storage" value="64GB"><span>64 GB</span></label>
+                  <label class="v-chip"><input type="radio" name="storage" value="128GB"><span>128 GB</span></label>
+                  <label class="v-chip"><input type="radio" name="storage" value="256GB"><span>256 GB</span></label>
+                  <label class="v-chip"><input type="radio" name="storage" value="512GB"><span>512 GB</span></label>
+                  <label class="v-chip"><input type="radio" name="storage" value="1TB"><span>1 TB+</span></label>
+                </div>
+              </div>
+
+              <div class="vf-field mt-25">
+                <label>Sănătatea Bateriei (Battery Health)</label>
+                <div class="range-wrap" id="battery-range-wrap">
+                  <div class="range-val" id="batt-val">85%</div>
+                  <input type="range" class="vf-range" id="v-battery" min="50" max="100" value="85" step="1">
+                  <div class="range-labels">
+                    <span>50% (Slabă)</span>
+                    <span>100% (Nouă)</span>
+                  </div>
+                </div>
+                <label class="af-check mt-15">
+                  <input type="checkbox" id="battery-unknown">
+                  <span class="af-check-box"></span>
+                  <span>Nu pot verifica / Dispozitiv Android</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-step" id="step-3">
+              <h3 class="step-title">Evaluarea stării fizice</h3>
+              
+              <div class="vf-field mt-20">
+                <label>Cum arată ecranul și carcasa?</label>
+                <div class="vf-cards-col">
+                  <label class="vc-card-row">
+                    <input type="radio" name="condition" value="Impecabil" data-mod="1">
+                    <div class="vcc-inner-row">
+                      <div class="vcc-ico"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                      <div class="vcc-text">
+                        <strong>Impecabil (Ca Nou)</strong>
+                        <span>Fără absolut nicio zgârietură. Purtat doar cu husă și folie.</span>
+                      </div>
+                      <div class="vcc-check"><div class="dot"></div></div>
+                    </div>
+                  </label>
+                  
+                  <label class="vc-card-row">
+                    <input type="radio" name="condition" value="Foarte Bun" data-mod="0.85">
+                    <div class="vcc-inner-row">
+                      <div class="vcc-ico"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+                      <div class="vcc-text">
+                        <strong>Urme Normale</strong>
+                        <span>Zgârieturi fine pe ramă sau ecran, vizibile doar în lumină.</span>
+                      </div>
+                      <div class="vcc-check"><div class="dot"></div></div>
+                    </div>
+                  </label>
+
+                  <label class="vc-card-row">
+                    <input type="radio" name="condition" value="Deteriorat" data-mod="0.5">
+                    <div class="vcc-inner-row">
+                      <div class="vcc-ico"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><circle cx="12" cy="12" r="10"></circle><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg></div>
+                      <div class="vcc-text">
+                        <strong>Deteriorat / Spart</strong>
+                        <span>Sticlă spartă, probleme la FaceID/Touch, pete pe display.</span>
+                      </div>
+                      <div class="vcc-check"><div class="dot"></div></div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-step" id="step-4">
+              
+              <div class="offer-box" id="offer-calculation">
+                <div class="calc-loader">
+                  <span class="cl-spin"></span>
+                  <p>Evaluăm dispozitivul tău...</p>
+                </div>
+                <div class="calc-result" style="display: none;">
+                  <span class="cr-label">Ofertă estimativă:</span>
+                  <div class="cr-price"><span id="price-counter">0</span></div>
+                  <p class="cr-note">*Prețul final va fi stabilit după verificarea fizică în magazin.</p>
+                </div>
+              </div>
+
+              <div class="vf-field mt-20">
+                <label>Datele tale pentru a te contacta</label>
+                <div class="vf-row-2">
+                  <input type="text" class="vf-input" id="v-name" placeholder="Nume și Prenume">
+                  <input type="tel" class="vf-input" id="v-phone" placeholder="Telefon (Ex: 07xx)">
+                </div>
+              </div>
+              
+              <div class="vf-field mt-15">
+                <label>Email (Opțional)</label>
+                <input type="email" class="vf-input" id="v-email" placeholder="nume@email.com">
+              </div>
+
+            </div>
+
+            <div class="form-step success-step" id="step-success">
+              <div class="succ-anim-box">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52"><circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/><path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/></svg>
+              </div>
+              <h2 class="succ-title">Totul este pregătit!</h2>
+              <p class="succ-desc">Am înregistrat cererea ta. Un consultant Ovifone te va suna în cel mult 24 de ore pentru a stabili detaliile tranzacției.</p>
+              <div class="succ-actions">
+                <a href="../index.html" class="vbtn-secondary">Înapoi Acasă</a>
+                <button class="vbtn-primary" id="btn-reset-final">Vinde alt device</button>
+              </div>
+            </div>
+
+          </div> <div class="vf-actions" id="vf-actions">
+            <button class="vbtn-nav btn-back" id="btn-prev" style="display:none;">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Înapoi
+            </button>
+            <div class="err-msg-wrap"><span class="v-error-msg" id="v-error"></span></div>
+            <button class="vbtn-nav btn-fwd" id="btn-next">
+              Continuă <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="vbtn-nav btn-submit" id="btn-submit" style="display:none;">
+              Trimite Cererea <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="vi-panel" data-reveal="true" data-delay="200">
+          <div class="vi-image-wrap">
+            <img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?auto=format&fit=crop&q=80&w=800&h=900" alt="Ovifone BuyBack">
+            
+            <div class="vi-live-summary">
+              <div class="vils-header">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                <span>Sumar Dispozitiv</span>
+              </div>
+              <div class="vils-body">
+                <div class="vils-row">
+                  <span class="vils-lbl">Brand:</span>
+                  <span class="vils-val" id="sum-brand">-</span>
+                </div>
+                <div class="vils-row">
+                  <span class="vils-lbl">Model:</span>
+                  <span class="vils-val" id="sum-model">-</span>
+                </div>
+                <div class="vils-row">
+                  <span class="vils-lbl">Stocare:</span>
+                  <span class="vils-val" id="sum-storage">-</span>
+                </div>
+                <div class="vils-row">
+                  <span class="vils-lbl">Baterie:</span>
+                  <span class="vils-val" id="sum-battery">-</span>
+                </div>
+                <div class="vils-row">
+                  <span class="vils-lbl">Stare:</span>
+                  <span class="vils-val" id="sum-cond">-</span>
+                </div>
+              </div>
+              <div class="vils-footer">
+                <div class="vig-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent)" stroke-width="2.5" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                <div class="vils-trust">
+                  <strong>Evaluare corectă</strong>
+                  <span>Garantăm cel mai bun preț pe loc</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <section class="v-timeline-section">
+    <div class="v-info-container">
+      <div class="vi-head" data-reveal="true">
+        <h2>Cum funcționează procesul?</h2>
+        <p>Bani gheață sau discount pentru un telefon nou, în 3 pași banali.</p>
+      </div>
+      
+      <div class="timeline-grid">
+        <div class="tl-item" data-reveal="true" data-delay="100">
+          <div class="tl-icon">1</div>
+          <div class="tl-content">
+            <h3>Completezi formularul</h3>
+            <p>Durează mai puțin de 2 minute să scrii modelul și să ne spui în ce stare se află dispozitivul tău.</p>
+          </div>
+        </div>
+        <div class="tl-item" data-reveal="true" data-delay="200">
+          <div class="tl-icon">2</div>
+          <div class="tl-content">
+            <h3>Primești oferta</h3>
+            <p>Te contactăm cu o ofertă fermă și corectă. Dacă ești de acord, poți veni în magazin sau trimitem curierul.</p>
+          </div>
+        </div>
+        <div class="tl-item" data-reveal="true" data-delay="300">
+          <div class="tl-icon">3</div>
+          <div class="tl-content">
+            <h3>Banii pe loc</h3>
+            <p>După o scurtă verificare tehnică (tester software), îți virăm banii instant sau facem reducerea pentru device-ul nou.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-faq-section">
+    <div class="v-info-container">
+      <div class="vi-head" data-reveal="true">
+        <h2>Întrebări Frecvente</h2>
+      </div>
+      <div class="faq-list" data-reveal="true">
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Cumpărați și telefoane blocate în iCloud sau defecte total?</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Cumpărăm telefoane cu ecran spart sau defecte hardware minore, însă **NU** cumpărăm dispozitive blocate în iCloud, cu cont de Google blocat sau raportate ca furate. Toate telefoanele sunt verificate în baze de date internaționale (CheckMEND).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Trebuie să aduc și cutia sau încărcătorul?</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Nu este obligatoriu, dar prezența accesoriilor originale (cutie, cablu) poate crește ușor valoarea ofertei noastre. Evaluarea principală se face strict pe baza stării fizice și tehnice a telefonului.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Datele mele sunt în siguranță?</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>100%. Te vom asista în procesul de back-up (salvarea datelor pe cloud-ul tău sau transferul pe noul device) și vom efectua o resetare completă din fabrică (Wipe) în fața ta, asigurându-ne că nicio informație nu rămâne pe dispozitiv.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="p-toast" id="v-toast"><div class="p-toast-ic" id="v-toast-ic"></div><span id="v-toast-msg"></span></div>
+
+  <ovifone-footer base="../"></ovifone-footer>
+
+</div>
+</body>
+</html>
